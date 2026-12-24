@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html class="ca-en sbdark in-bar" data-theme="cobalt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EditX</title>
+<style>
+:root, [data-theme="purple"] { --t-card-solid: #252525; --t-seg-on-solid: #3a3a3f; --t-bg: #1e1e1e; --t-bg-solid: #1e1e1e; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #252525; --t-card-border: transparent; --t-card-shadow: none; --t-text: #e4e4e4; --t-muted: #9a9a9a; --t-line: #333333; --t-icon: #e2e2e2; --t-hover: #333333; --t-input: #181818; --t-seg-bg: #2a2a2a; --t-seg-border: transparent; --t-seg-on: #3a3a3f; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #7f60f0; --t-accent-grad: linear-gradient(90deg, #6f63f0, #9b5cf0); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 16px rgba(124, 92, 240, .35); --t-accent-soft: rgba(127, 96, 240, .18); --t-track: #3a3a3a; --t-thumb: #ffffff; --t-fill: #8f7bf5; --t-fill-speech: linear-gradient(90deg, #f5d94e, #e45bbd); --t-fill-music: linear-gradient(90deg, #f08bc8, #f08bc8); --t-fill-bg: linear-gradient(90deg, #8f95ff, #8f95ff); --t-label-speech: #f0a3c9; --t-label-music: #f08bc8; --t-label-bg: #9aa2ff; --t-ok: #3ecf8e; --t-danger: #ff6b6b; --t-radius: 10px; }
+[data-theme="navy"] { --t-card-solid: #2b3448; --t-seg-on-solid: #3a4560; --t-bg: linear-gradient(160deg, #222b3e, #1a2131); --t-bg-solid: #1e2638; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045)); --t-card-border: rgba(255,255,255,.09); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28); --t-text: #e9edf5; --t-muted: rgba(235,240,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #dfe5f2; --t-hover: rgba(255,255,255,.08); --t-input: rgba(0,0,0,.28); --t-seg-bg: rgba(0,0,0,.28); --t-seg-border: rgba(255,255,255,.06); --t-seg-on: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10)); --t-seg-on-text: #ffffff; --t-seg-on-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.3); --t-accent: #1f63d8; --t-accent-grad: linear-gradient(180deg, #2a72ea, #1653c8); --t-accent-text: #e3eeff; --t-accent-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(22,83,200,.45); --t-accent-soft: rgba(42,114,234,.22); --t-track: rgba(255,255,255,.12); --t-thumb: #f4f6fb; --t-fill: #2f8cff; --t-fill-speech: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-music: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-bg: linear-gradient(90deg, #1666e0, #2f8cff); --t-label-speech: #e9edf5; --t-label-music: #e9edf5; --t-label-bg: #e9edf5; --t-ok: #30d158; --t-danger: #ff6b6b; --t-radius: 18px; }
+[data-theme="lime"] { --t-card-solid: #262422; --t-seg-on-solid: #f2f2f2; --t-bg: radial-gradient(140px 180px at 15% 20%, #8a6a4e 0%, transparent 70%),
+    radial-gradient(180px 140px at 90% 85%, #4b5a4a 0%, transparent 70%),
+    radial-gradient(160px 160px at 75% 10%, #c9b89a 0%, transparent 70%),
+    linear-gradient(160deg, #2b2621, #151515); --t-bg-solid: #201d1a; --t-panel-bg: rgba(28,28,30,.55); --t-panel-border: rgba(255,255,255,.12); --t-panel-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.45); --t-panel-blur: blur(22px) saturate(140%); --t-panel-pad: 11px; --t-card: rgba(20,20,22,.55); --t-card-border: rgba(255,255,255,.07); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.06); --t-text: #f2f2f2; --t-muted: rgba(255,255,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #ececec; --t-hover: rgba(255,255,255,.09); --t-input: rgba(0,0,0,.35); --t-seg-bg: rgba(0,0,0,.35); --t-seg-border: rgba(255,255,255,.07); --t-seg-on: #f2f2f2; --t-seg-on-text: #151515; --t-seg-on-shadow: none; --t-accent: #c7f23a; --t-accent-grad: linear-gradient(90deg, #c7f23a, #c7f23a); --t-accent-text: #151515; --t-accent-shadow: 0 6px 18px rgba(199,242,58,.25), inset 0 1px 0 rgba(255,255,255,.5); --t-accent-soft: rgba(199,242,58,.16); --t-track: rgba(255,255,255,.12); --t-thumb: #ffffff; --t-fill: #c7f23a; --t-fill-speech: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-music: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-bg: linear-gradient(90deg, #c7f23a, #c7f23a); --t-label-speech: rgba(255,255,255,.78); --t-label-music: rgba(255,255,255,.78); --t-label-bg: rgba(255,255,255,.78); --t-ok: #c7f23a; --t-danger: #ff6b6b; --t-radius: 14px; }
+[data-theme="classic"] { --t-card-solid: #2c2c2c; --t-seg-on-solid: #6464e8; --t-bg: #232323; --t-bg-solid: #232323; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #2c2c2c; --t-card-border: #3d3d3d; --t-card-shadow: none; --t-text: #e6e6e6; --t-muted: #9a9a9a; --t-line: #3a3a3a; --t-icon: #e2e2e2; --t-hover: #3a3a3a; --t-input: #1b1b1b; --t-seg-bg: #2c2c2c; --t-seg-border: #3d3d3d; --t-seg-on: #6464e8; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #6464e8; --t-accent-grad: linear-gradient(90deg, #6464e8, #6464e8); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(100,100,232,.18); --t-track: #3d3d3d; --t-thumb: #ffffff; --t-fill: #6464e8; --t-fill-speech: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-music: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-bg: linear-gradient(90deg, #6464e8, #6464e8); --t-label-speech: #e6e6e6; --t-label-music: #e6e6e6; --t-label-bg: #e6e6e6; --t-ok: #3ecf8e; --t-danger: #ff8a80; --t-radius: 6px; }
+[data-theme="cobalt"] { --t-card-solid: #111733; --t-seg-on-solid: #1a2cff; --t-bg: radial-gradient(120% 80% at 100% 0%, #0b1150 0%, #070a24 45%, #05061a 100%); --t-bg-solid: #070a24; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #0f1534; --t-card-border: #1c2560; --t-card-shadow: none; --t-text: #eef0ff; --t-muted: #9097c4; --t-line: #1f2858; --t-icon: #e6e9ff; --t-hover: #18205a; --t-input: #0a0f2b; --t-seg-bg: #0c1230; --t-seg-border: #1c2560; --t-seg-on: linear-gradient(135deg, #0a17b8, #1a2cff); --t-seg-on-text: #ffffff; --t-seg-on-shadow: 0 3px 10px rgba(26, 44, 255, .35); --t-accent: #4a62ff; --t-accent-grad: linear-gradient(120deg, #010c71 0%, #0a1ad0 55%, #0000ff 100%); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 18px rgba(0, 0, 255, .38); --t-accent-soft: rgba(34, 56, 255, .2); --t-track: #1c2560; --t-thumb: #ffffff; --t-fill: #3b55ff; --t-fill-speech: linear-gradient(90deg, #6f86ff, #0000ff); --t-fill-music: linear-gradient(90deg, #8fa2ff, #8fa2ff); --t-fill-bg: linear-gradient(90deg, #5d74ff, #5d74ff); --t-label-speech: #9fb0ff; --t-label-music: #b9c4ff; --t-label-bg: #8fa2ff; --t-ok: #3ee0a0; --t-danger: #ff6b7d; --t-radius: 12px; }
+[data-theme="premiere"] { --t-card-solid: #232323; --t-seg-on-solid: #3e3e3e; --t-bg: #1d1d1d; --t-bg-solid: #1d1d1d; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #232323; --t-card-border: transparent; --t-card-shadow: none; --t-text: #d6d6d6; --t-muted: #8f8f8f; --t-line: #2b2b2b; --t-icon: #c8c8c8; --t-hover: #2d2d2d; --t-input: #0e0e0e; --t-seg-bg: #232323; --t-seg-border: transparent; --t-seg-on: #3e3e3e; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #1473e6; --t-accent-grad: linear-gradient(90deg, #1473e6, #1473e6); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(20, 115, 230, .2); --t-track: #4b4b4b; --t-thumb: #d6d6d6; --t-fill: #4b9cf5; --t-fill-speech: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-music: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-bg: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-label-speech: #d6d6d6; --t-label-music: #d6d6d6; --t-label-bg: #d6d6d6; --t-ok: #2d9d78; --t-danger: #e34850; --t-radius: 4px; }
+:where(html.sbdark) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(html.sbdark) ::-webkit-scrollbar-track { background: transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb { background: padding-box rgba(150, 160, 190, 0.32); border-radius: 6px; border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb:hover { background: padding-box rgba(150, 160, 190, 0.55); border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-corner { background: transparent; }
+html, body { margin: 0px; height: 100%; background: var(--t-bg); }
+body { display: flex; flex-direction: column; font: 12px -apple-system, "Segoe UI", "Li Ador Noirrit", "Noto Sans Bengali", "Nirmala UI", sans-serif; color: var(--t-text); user-select: none; }
+.top { display: flex; align-items: center; gap: 6px; padding: 8px 10px 6px; border-bottom: 1px solid var(--t-line); }
+.kind { display: flex; background: var(--t-seg-bg); border: 1px solid var(--t-line); border-radius: 7px; padding: 2px; flex: 0 0 auto; }
+.kind div { padding: 4px 10px; border-radius: 5px; cursor: pointer; font-weight: 600; color: var(--t-muted); }
+.kind div.on { background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); }
+.search { flex: 1 1 0%; display: flex; align-items: center; gap: 6px; background: var(--t-input); border: 1px solid var(--t-line); border-radius: 7px; padding: 0px 8px; min-width: 80px; }
+.search input { flex: 1 1 0%; min-width: 0px; background: none; border: 0px; outline: 0px; color: var(--t-text); font: inherit; padding: 6px 0px; }
+.search svg { width: 14px; height: 14px; color: var(--t-muted); flex: 0 0 auto; }
+.ai { flex: 0 0 auto; display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: 7px; cursor: pointer; border: 1px solid var(--t-line); color: var(--t-muted); font-weight: 600; }
+.ai.on { border-color: var(--t-accent); color: var(--t-text); background: var(--t-accent-soft, transparent); }
+.chips { display: flex; gap: 5px; padding: 7px 10px; overflow-x: auto; flex: 0 0 auto; scrollbar-width: none; }
+.chips::-webkit-scrollbar { display: none; }
+.chip { flex: 0 0 auto; padding: 4px 10px; border-radius: 6px; background: var(--t-card); border: 1px solid var(--t-line); cursor: pointer; white-space: nowrap; }
+.chip:hover { border-color: var(--t-muted); }
+.chip.on { border-color: var(--t-accent); color: var(--t-text); box-shadow: 0 0 0 1px var(--t-accent) inset; }
+.status { padding: 0px 10px 4px; color: var(--t-muted); font-size: 11px; min-height: 14px; }
+#grid { flex: 1 1 0%; overflow-y: auto; padding: 2px 10px 10px; display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; align-content: start; grid-auto-rows: max-content; }
+.card { background: var(--t-card); border: 1px solid var(--t-line); border-radius: 8px; overflow: hidden; cursor: pointer; position: relative; }
+.card:hover { border-color: var(--t-muted); }
+.card.playing { border-color: var(--t-accent); }
+.wave { height: 46px; display: block; width: 100%; background: rgba(0, 0, 0, 0.25); }
+.prog { position: absolute; left: 0px; top: 0px; height: 46px; width: 0px; background: rgba(75, 156, 245, 0.18); pointer-events: none; }
+.card.playing .prog { border-right: 1px solid var(--t-accent); }
+.meta { display: flex; align-items: center; gap: 6px; padding: 6px 8px; }
+.name { flex: 1 1 0%; min-width: 0px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; }
+.dur { color: var(--t-muted); font-variant-numeric: tabular-nums; }
+.lic { font: 700 9px -apple-system, sans-serif; padding: 2px 5px; border-radius: 4px; }
+.lic.free { background: rgba(45, 157, 120, 0.2); color: rgb(79, 209, 165); }
+.lic.credit { background: rgba(255, 170, 40, 0.18); color: rgb(255, 182, 72); }
+.ic { width: 22px; height: 22px; border-radius: 5px; display: flex; align-items: center; justify-content: center; color: var(--t-muted); flex: 0 0 auto; }
+.ic:hover { background: var(--t-hover); color: var(--t-text); }
+.ic svg { width: 15px; height: 15px; }
+.ic.fav.on { color: rgb(255, 201, 60); }
+.empty { grid-column: 1 / -1; text-align: center; color: var(--t-muted); padding: 30px 10px; line-height: 1.7; }
+.bottom { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-top: 1px solid var(--t-line); color: var(--t-muted); font-size: 11px; }
+.bottom .sw { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.bottom .sw i { width: 24px; height: 13px; border-radius: 7px; background: var(--t-line); position: relative; display: inline-block; }
+.bottom .sw i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 9px; height: 9px; border-radius: 50%; background: rgb(255, 255, 255); transition: left 0.15s; }
+.bottom .sw.on i { background: var(--t-accent); }
+.bottom .sw.on i::after { left: 13px; }
+.bottom .tab { cursor: pointer; padding: 3px 7px; border-radius: 5px; }
+.bottom .tab.on { color: var(--t-text); background: var(--t-hover); }
+.grow { flex: 1 1 0%; }
+.toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--t-card-solid, #222); border: 1px solid var(--t-line); padding: 6px 12px; border-radius: 8px; opacity: 0; transition: opacity 0.2s; pointer-events: none; max-width: 80%; text-align: center; z-index: 9; }
+.toast.on { opacity: 1; }
+.src { display: flex; gap: 2px; padding: 0px 10px; border-bottom: 1px solid var(--t-line); flex: 0 0 auto; }
+.src div { padding: 6px 10px; color: var(--t-muted); font-weight: 600; border-bottom: 2px solid transparent; cursor: pointer; white-space: nowrap; }
+.src div.on { color: var(--t-text); border-color: var(--t-accent); }
+.src .n { font-weight: 500; color: var(--t-muted); margin-left: 3px; font-size: 11px; }
+.local-tag { position: absolute; right: 6px; top: 5px; font: 700 9px -apple-system, sans-serif; padding: 1px 5px; border-radius: 4px; background: rgba(0, 0, 0, 0.45); color: rgb(159, 224, 196); pointer-events: none; }
+.mood { font-size: 10px; padding: 1px 6px; border-radius: 9px; background: rgba(75, 156, 245, 0.18); color: rgb(140, 196, 255); white-space: nowrap; }
+.only-online, .only-my { display: none; }
+body:not(.src-online) .hide-lib { display: none; }
+.srcname { color: var(--t-muted); }
+body.src-online .only-online, body.src-my .only-my { display: inline-flex; }
+body.src-online .hide-online { display: none; }
+.empty .eb { display: inline-block; margin: 8px 4px 0px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--t-line); background: var(--t-card); cursor: pointer; color: var(--t-text); }
+.empty .eb.main { background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); border-color: transparent; font-weight: 600; }
+.empty .steps { text-align: left; display: inline-block; margin-top: 8px; padding: 8px 12px; border-radius: 8px; background: var(--t-card); border: 1px solid var(--t-line); }
+body.dropping #grid { outline: 2px dashed var(--t-accent); outline-offset: -6px; background: rgba(31, 99, 216, 0.12); }
+.card.skel { pointer-events: none; }
+.card.skel .wave { animation: 1.2s ease-in-out 0s infinite normal none running shimmer; }
+@keyframes shimmer { 
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.8; }
+}
+.range-tag { position: absolute; right: 6px; top: 5px; font-size: 9.5px; padding: 1px 6px; border-radius: 5px; background: rgba(75, 156, 245, 0.25); color: rgb(140, 196, 255); pointer-events: none; }
+#trim { position: fixed; left: 0px; right: 0px; bottom: 0px; background: var(--t-bg-solid, #111); border-top: 1px solid var(--t-accent); box-shadow: rgba(0, 0, 0, 0.5) 0px -10px 30px; padding: 10px 12px 12px; transform: translateY(105%); transition: transform 0.2s; z-index: 5; }
+#trim.on { transform: none; }
+.t-head { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+#tTitle { flex: 1 1 0%; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#tInfo { color: var(--t-muted); font-size: 11px; margin-bottom: 6px; }
+#tStage { position: relative; height: 110px; background: rgba(0, 0, 0, 0.3); border-radius: 7px; cursor: crosshair; overflow: hidden; }
+#tWave { width: 100%; height: 110px; display: block; }
+#tSel { position: absolute; top: 0px; bottom: 0px; background: rgba(75, 156, 245, 0.14); pointer-events: none; }
+.t-h { position: absolute; top: 0px; bottom: 0px; width: 0px; border-left: 2px solid rgb(75, 156, 245); pointer-events: none; }
+.t-h::before { content: ""; position: absolute; top: 0px; width: 9px; height: 14px; background: rgb(75, 156, 245); }
+#tIn::before { left: 0px; border-radius: 0px 0px 4px; }
+#tOut::before { right: 0px; border-radius: 0px 0px 0px 4px; }
+#tHead { position: absolute; top: 0px; bottom: 0px; width: 0px; border-left: 1.5px solid rgb(255, 77, 77); display: none; pointer-events: none; }
+.t-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+.t-times { color: var(--t-muted); font-variant-numeric: tabular-nums; }
+.t-times b { color: var(--t-text); font-weight: 600; }
+.t-btn { padding: 6px 10px; border-radius: 7px; cursor: pointer; border: 1px solid var(--t-line); background: var(--t-card); white-space: nowrap; }
+.t-btn:hover { border-color: var(--t-muted); }
+.t-btn.main { background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); border-color: transparent; font-weight: 600; }
+.t-btn.off { opacity: 0.4; pointer-events: none; }
+#tDrag { cursor: grab; }
+#tPlay { width: 30px; text-align: center; padding: 6px 0px; }
+#tFav.on { color: rgb(255, 201, 60); }
+.t-x { cursor: pointer; color: var(--t-muted); font-size: 15px; padding: 0px 4px; }
+.ca-pro{display:inline-block;font:700 9px/1 "Segoe UI",-apple-system,sans-serif;letter-spacing:.4px;color:#241a00;background:#f7c765;border-radius:3px;padding:2px 4px;margin-left:6px;vertical-align:middle;flex:none}
+html.in-bar .hd > .t, html.in-bar .hd > .dot, html.in-bar .hd .tt > .t { display: none !important; } html.in-bar .hd { margin-bottom: 6px !important; min-height: 0; }
+</style><link rel="stylesheet" href="demo.css"></head>
+<body class="" data-tool="sound" data-state="main">
+  <div class="top">
+    <div class="kind" id="kind"><div data-k="sfx" class="on">SFX</div><div data-k="music">Music</div></div>
+    <label class="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"></circle><path d="M20 20l-4.2-4.2"></path></svg>
+      <input id="q" placeholder="Search EditX Library…" value="">
+    </label>
+    <div class="ai hide-lib" id="ai" title="AI search: describe the sound in Bangla or English (e.g. a door slamming shut, a soft magical swoosh)">✨ AI</div>
+  </div>
+  <div class="src" id="src"><div data-s="lib" class="on">★ EditX Library<span class="n" id="nLib">303</span></div><div data-s="my">My Sounds<span class="n" id="nMy"></span></div><div data-s="online">Online<span class="ca-pro">PRO</span></div></div>
+  <div class="chips" id="chips"><div class="chip on">All</div><div class="chip">Whoosh<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Swoosh<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Riser<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Impact<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Swipe<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Click<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Pop<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Typing<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Ding<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Notification<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Funny<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div><div class="chip">Cartoon<b style="color:var(--t-muted);font-weight:500;margin-left:3px">15</b></div><div class="chip">Meme<b style="color:var(--t-muted);font-weight:500;margin-left:3px">24</b></div></div>
+  <div class="status" id="status">303 sounds · all CC0, no credit needed</div>
+  <div id="grid"><div class="card" data-id="lib-60013" title="Whoosh
+by qubodup
+Click: play / stop · ⬇: choose the part (In / Out) and use it"><canvas class="wave" width="380" height="92"></canvas><div class="prog"></div><div class="meta"><span class="name">Whoosh</span><span class="dur">0.4s</span><span class="ic fav" title="Favorite"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M12 3.8l2.5 5.1 5.6.8-4 3.9.9 5.6-5-2.6-5 2.6.9-5.6-4-3.9 5.6-.8z"></path></svg></span><span class="ic" title="Choose the part (In / Out), then drag it onto the timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"></path></svg></span></div></div></div>
+  <div class="bottom">
+    <span class="tab on" id="tabAll">All</span><span class="tab" id="tabFav">★ Favorites</span><span class="tab" id="tabRecent">⟲ Recent</span>
+    <span class="grow"></span>
+    <span class="sw only-online" id="cc0" title="On: only CC0 (no credit needed). Off: also CC BY (needs a credit line)."><i></i>CC0 only</span>
+    <span class="only-online">Openverse</span>
+    <span class="tab only-my" id="myOpen" title="Open the My Sounds folder">📂 Folder</span><span class="tab only-my" id="myRefresh" title="Read the folder again">⟳</span><span class="tab only-my" id="myChange" title="Choose another folder">⚙</span>
+    <span class="srcname" id="srcName">EditX Library</span>
+  </div>
+  <div id="trim">
+    <div class="t-head"><span id="tTitle"></span><span class="t-btn" id="tFav" title="Favorite (the In / Out is kept)">★</span><span class="t-x" id="tClose" title="Close (Esc)">✕</span></div>
+    <div id="tInfo"></div>
+    <div id="tStage"><canvas id="tWave"></canvas><div id="tSel"></div><div class="t-h" id="tIn"></div><div class="t-h" id="tOut"></div><div id="tHead"></div></div>
+    <div class="t-row">
+      <span class="t-btn" id="tPlay" title="Play the part (Space)">▶</span>
+      <span class="t-times">In <b id="tInT">0:00.0</b> · Out <b id="tOutT">0:00.0</b> · <b id="tLen">0.0s</b></span>
+      <span class="t-btn" id="tAll" title="Use the whole sound">Whole</span>
+      <span class="grow"></span>
+      <span class="t-btn" id="tProject" title="Into the Project panel (Sound Library bin)">To Project</span>
+      <span class="t-btn" id="tPlace" title="At the playhead on a free audio track">At playhead</span>
+      <span class="t-btn main" id="tDrag" draggable="true" title="Drag this onto the timeline">⠿ Drag to timeline</span>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+<script src="demo.js"></script></body></html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html class="ca-en sbdark in-bar" data-theme="cobalt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EditX</title>
+<style>
+:root, [data-theme="purple"] { --t-card-solid: #252525; --t-seg-on-solid: #3a3a3f; --t-bg: #1e1e1e; --t-bg-solid: #1e1e1e; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #252525; --t-card-border: transparent; --t-card-shadow: none; --t-text: #e4e4e4; --t-muted: #9a9a9a; --t-line: #333333; --t-icon: #e2e2e2; --t-hover: #333333; --t-input: #181818; --t-seg-bg: #2a2a2a; --t-seg-border: transparent; --t-seg-on: #3a3a3f; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #7f60f0; --t-accent-grad: linear-gradient(90deg, #6f63f0, #9b5cf0); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 16px rgba(124, 92, 240, .35); --t-accent-soft: rgba(127, 96, 240, .18); --t-track: #3a3a3a; --t-thumb: #ffffff; --t-fill: #8f7bf5; --t-fill-speech: linear-gradient(90deg, #f5d94e, #e45bbd); --t-fill-music: linear-gradient(90deg, #f08bc8, #f08bc8); --t-fill-bg: linear-gradient(90deg, #8f95ff, #8f95ff); --t-label-speech: #f0a3c9; --t-label-music: #f08bc8; --t-label-bg: #9aa2ff; --t-ok: #3ecf8e; --t-danger: #ff6b6b; --t-radius: 10px; }
+[data-theme="navy"] { --t-card-solid: #2b3448; --t-seg-on-solid: #3a4560; --t-bg: linear-gradient(160deg, #222b3e, #1a2131); --t-bg-solid: #1e2638; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045)); --t-card-border: rgba(255,255,255,.09); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28); --t-text: #e9edf5; --t-muted: rgba(235,240,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #dfe5f2; --t-hover: rgba(255,255,255,.08); --t-input: rgba(0,0,0,.28); --t-seg-bg: rgba(0,0,0,.28); --t-seg-border: rgba(255,255,255,.06); --t-seg-on: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10)); --t-seg-on-text: #ffffff; --t-seg-on-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.3); --t-accent: #1f63d8; --t-accent-grad: linear-gradient(180deg, #2a72ea, #1653c8); --t-accent-text: #e3eeff; --t-accent-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(22,83,200,.45); --t-accent-soft: rgba(42,114,234,.22); --t-track: rgba(255,255,255,.12); --t-thumb: #f4f6fb; --t-fill: #2f8cff; --t-fill-speech: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-music: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-bg: linear-gradient(90deg, #1666e0, #2f8cff); --t-label-speech: #e9edf5; --t-label-music: #e9edf5; --t-label-bg: #e9edf5; --t-ok: #30d158; --t-danger: #ff6b6b; --t-radius: 18px; }
+[data-theme="lime"] { --t-card-solid: #262422; --t-seg-on-solid: #f2f2f2; --t-bg: radial-gradient(140px 180px at 15% 20%, #8a6a4e 0%, transparent 70%),
+    radial-gradient(180px 140px at 90% 85%, #4b5a4a 0%, transparent 70%),
+    radial-gradient(160px 160px at 75% 10%, #c9b89a 0%, transparent 70%),
+    linear-gradient(160deg, #2b2621, #151515); --t-bg-solid: #201d1a; --t-panel-bg: rgba(28,28,30,.55); --t-panel-border: rgba(255,255,255,.12); --t-panel-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.45); --t-panel-blur: blur(22px) saturate(140%); --t-panel-pad: 11px; --t-card: rgba(20,20,22,.55); --t-card-border: rgba(255,255,255,.07); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.06); --t-text: #f2f2f2; --t-muted: rgba(255,255,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #ececec; --t-hover: rgba(255,255,255,.09); --t-input: rgba(0,0,0,.35); --t-seg-bg: rgba(0,0,0,.35); --t-seg-border: rgba(255,255,255,.07); --t-seg-on: #f2f2f2; --t-seg-on-text: #151515; --t-seg-on-shadow: none; --t-accent: #c7f23a; --t-accent-grad: linear-gradient(90deg, #c7f23a, #c7f23a); --t-accent-text: #151515; --t-accent-shadow: 0 6px 18px rgba(199,242,58,.25), inset 0 1px 0 rgba(255,255,255,.5); --t-accent-soft: rgba(199,242,58,.16); --t-track: rgba(255,255,255,.12); --t-thumb: #ffffff; --t-fill: #c7f23a; --t-fill-speech: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-music: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-bg: linear-gradient(90deg, #c7f23a, #c7f23a); --t-label-speech: rgba(255,255,255,.78); --t-label-music: rgba(255,255,255,.78); --t-label-bg: rgba(255,255,255,.78); --t-ok: #c7f23a; --t-danger: #ff6b6b; --t-radius: 14px; }
+[data-theme="classic"] { --t-card-solid: #2c2c2c; --t-seg-on-solid: #6464e8; --t-bg: #232323; --t-bg-solid: #232323; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #2c2c2c; --t-card-border: #3d3d3d; --t-card-shadow: none; --t-text: #e6e6e6; --t-muted: #9a9a9a; --t-line: #3a3a3a; --t-icon: #e2e2e2; --t-hover: #3a3a3a; --t-input: #1b1b1b; --t-seg-bg: #2c2c2c; --t-seg-border: #3d3d3d; --t-seg-on: #6464e8; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #6464e8; --t-accent-grad: linear-gradient(90deg, #6464e8, #6464e8); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(100,100,232,.18); --t-track: #3d3d3d; --t-thumb: #ffffff; --t-fill: #6464e8; --t-fill-speech: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-music: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-bg: linear-gradient(90deg, #6464e8, #6464e8); --t-label-speech: #e6e6e6; --t-label-music: #e6e6e6; --t-label-bg: #e6e6e6; --t-ok: #3ecf8e; --t-danger: #ff8a80; --t-radius: 6px; }
+[data-theme="cobalt"] { --t-card-solid: #111733; --t-seg-on-solid: #1a2cff; --t-bg: radial-gradient(120% 80% at 100% 0%, #0b1150 0%, #070a24 45%, #05061a 100%); --t-bg-solid: #070a24; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #0f1534; --t-card-border: #1c2560; --t-card-shadow: none; --t-text: #eef0ff; --t-muted: #9097c4; --t-line: #1f2858; --t-icon: #e6e9ff; --t-hover: #18205a; --t-input: #0a0f2b; --t-seg-bg: #0c1230; --t-seg-border: #1c2560; --t-seg-on: linear-gradient(135deg, #0a17b8, #1a2cff); --t-seg-on-text: #ffffff; --t-seg-on-shadow: 0 3px 10px rgba(26, 44, 255, .35); --t-accent: #4a62ff; --t-accent-grad: linear-gradient(120deg, #010c71 0%, #0a1ad0 55%, #0000ff 100%); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 18px rgba(0, 0, 255, .38); --t-accent-soft: rgba(34, 56, 255, .2); --t-track: #1c2560; --t-thumb: #ffffff; --t-fill: #3b55ff; --t-fill-speech: linear-gradient(90deg, #6f86ff, #0000ff); --t-fill-music: linear-gradient(90deg, #8fa2ff, #8fa2ff); --t-fill-bg: linear-gradient(90deg, #5d74ff, #5d74ff); --t-label-speech: #9fb0ff; --t-label-music: #b9c4ff; --t-label-bg: #8fa2ff; --t-ok: #3ee0a0; --t-danger: #ff6b7d; --t-radius: 12px; }
+[data-theme="premiere"] { --t-card-solid: #232323; --t-seg-on-solid: #3e3e3e; --t-bg: #1d1d1d; --t-bg-solid: #1d1d1d; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #232323; --t-card-border: transparent; --t-card-shadow: none; --t-text: #d6d6d6; --t-muted: #8f8f8f; --t-line: #2b2b2b; --t-icon: #c8c8c8; --t-hover: #2d2d2d; --t-input: #0e0e0e; --t-seg-bg: #232323; --t-seg-border: transparent; --t-seg-on: #3e3e3e; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #1473e6; --t-accent-grad: linear-gradient(90deg, #1473e6, #1473e6); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(20, 115, 230, .2); --t-track: #4b4b4b; --t-thumb: #d6d6d6; --t-fill: #4b9cf5; --t-fill-speech: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-music: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-bg: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-label-speech: #d6d6d6; --t-label-music: #d6d6d6; --t-label-bg: #d6d6d6; --t-ok: #2d9d78; --t-danger: #e34850; --t-radius: 4px; }
+:where(html.sbdark) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(html.sbdark) ::-webkit-scrollbar-track { background: transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb { background: padding-box rgba(150, 160, 190, 0.32); border-radius: 6px; border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb:hover { background: padding-box rgba(150, 160, 190, 0.55); border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-corner { background: transparent; }
+html { min-height: 100%; background: var(--t-bg); }
+body { margin: 0px; padding: 8px; font: 11px -apple-system, "SF Pro Text", "Segoe UI", sans-serif; color: var(--t-text); user-select: none; }
+.pv { border-radius: 14px; padding: var(--t-panel-pad); background: var(--t-panel-bg); border: 1px solid var(--t-panel-border); box-shadow: var(--t-panel-shadow); backdrop-filter: var(--t-panel-blur); }
+.hd { display: flex; align-items: center; gap: 6px; margin-bottom: 7px; }
+.hd .t { font-weight: 600; font-size: 12px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-accent); flex: 0 0 auto; }
+.hd .n { margin-left: auto; color: var(--t-muted); font-size: 10.5px; display: flex; align-items: center; gap: 4px; }
+.hd .n i { width: 6px; height: 6px; border-radius: 50%; background: var(--t-danger); display: inline-block; }
+.hd .n.ok i { background: var(--t-ok); }
+.src { display: flex; align-items: center; gap: 6px; background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: 8px; padding: 5px 7px; margin-bottom: 7px; }
+.src .l { color: var(--t-muted); font-size: 9.5px; letter-spacing: 0.03em; }
+.src .f { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.src .info { flex: 1 1 0%; min-width: 0px; }
+.btn { background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); border-radius: 6px; padding: 4px 9px; font-weight: 600; cursor: pointer; white-space: nowrap; text-align: center; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: var(--t-seg-bg); color: var(--t-text); border: 1px solid var(--t-seg-border); font-weight: 500; padding: 3px 8px; }
+.btn.off { opacity: 0.45; pointer-events: none; }
+.view { position: relative; border-radius: 8px; overflow: hidden; background: rgb(0, 0, 0); height: 220px; cursor: crosshair; }
+.view canvas { position: absolute; left: 0px; top: 0px; }
+.view.pan, .view.pan canvas { cursor: grab; }
+.view.panning, .view.panning canvas { cursor: grabbing; }
+.tip { position: absolute; left: 6px; bottom: 6px; background: rgba(0, 0, 0, 0.6); color: rgb(255, 255, 255); font-size: 9.5px; padding: 2px 6px; border-radius: 4px; pointer-events: none; }
+.zoom { position: absolute; right: 5px; top: 5px; display: flex; gap: 3px; }
+.zoom div { min-width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 5px; background: rgba(0, 0, 0, 0.55); color: rgb(255, 255, 255); cursor: pointer; font-size: 12px; padding: 0px 3px; }
+.zoom div:hover { background: rgba(0, 0, 0, 0.8); }
+.zoom div.on { background: var(--t-accent); }
+.zoom .z { font-size: 9.5px; min-width: 32px; cursor: default; }
+.loading { position: absolute; inset: 0px; display: flex; align-items: center; justify-content: center; color: rgb(170, 170, 170); font-size: 10.5px; text-align: center; padding: 20px; line-height: 1.5; pointer-events: none; }
+.time { display: flex; align-items: center; gap: 4px; margin: 6px 0px; }
+.time canvas { flex: 1 1 0%; width: 0px; height: 16px; cursor: pointer; min-width: 0px; }
+.tc { color: var(--t-muted); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.step { width: 18px; height: 18px; line-height: 18px; text-align: center; border-radius: 5px; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); cursor: pointer; font-size: 10px; flex: 0 0 auto; }
+.step:hover { border-color: var(--t-accent); }
+.row { display: flex; gap: 5px; margin-bottom: 7px; align-items: center; }
+.seg { flex: 1 1 0%; display: flex; padding: 2px; border-radius: 7px; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); }
+.seg div { flex: 1 1 0%; text-align: center; padding: 3px 0px; border-radius: 5px; color: var(--t-muted); font-size: 10.5px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.seg div:hover { color: var(--t-text); }
+.seg div.on { background: var(--t-seg-on); color: var(--t-seg-on-text); box-shadow: var(--t-seg-on-shadow); }
+[data-theme="navy"] .seg, [data-theme="navy"] .seg div, [data-theme="lime"] .seg, [data-theme="lime"] .seg div { border-radius: 999px; }
+.lab { color: var(--t-muted); font-size: 10px; width: 58px; flex: 0 0 auto; }
+input[type="range"] { flex: 1 1 0%; accent-color: var(--t-accent); min-width: 0px; }
+.chk { display: flex; align-items: center; gap: 6px; cursor: pointer; flex: 1 1 0%; }
+.chk span { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--t-seg-border); background: var(--t-input); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: var(--t-accent-text, #fff); }
+.chk.on span { background: var(--t-accent); border-color: var(--t-accent); }
+.chk.on span::after { content: "✓"; }
+.bar { position: relative; overflow: hidden; }
+.bar .fill { position: absolute; left: 0px; top: 0px; bottom: 0px; width: 0px; background: rgba(255, 255, 255, 0.18); }
+.sub { color: var(--t-muted); font-size: 10px; text-align: center; min-height: 12px; line-height: 1.4; }
+.sub.err { color: var(--t-danger); }
+.sub.ok { color: var(--t-ok); }
+.hide { display: none !important; }
+#lockBox .row .btn.ghost { padding: 3px 6px; }
+body.side .pv { display: grid; grid-template: "hd hd" "view src" "view ctl" 1fr "time ctl" / minmax(0px, 1fr) 250px; column-gap: 10px; }
+body.side .hd { grid-area: hd; }
+body.side .src { grid-area: src; }
+body.side .view { grid-area: view; }
+body.side .time { grid-area: time; margin-bottom: 0px; }
+body.side .ctl { grid-area: ctl; }
+body.side .ctl .row:first-child { flex-wrap: wrap; }
+.tabs { display: flex; gap: 3px; padding: 2px; border-radius: 8px; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); margin-bottom: 7px; }
+.tabs div { flex: 1 1 0%; text-align: center; padding: 4px 0px; border-radius: 6px; color: var(--t-muted); font-weight: 600; cursor: pointer; }
+.tabs div.on { background: var(--t-seg-on); color: var(--t-seg-on-text); box-shadow: var(--t-seg-on-shadow); }
+body.side .tabs { grid-column: 1 / -1; }
+.seg.sm div { font-size: 10px; }
+.warn { background: rgba(255, 196, 0, 0.14); border: 1px solid rgba(255, 196, 0, 0.45); color: rgb(255, 214, 102); border-radius: 6px; padding: 4px 7px; font-size: 10px; line-height: 1.4; margin-bottom: 7px; }
+.graph { position: relative; height: 54px; border-radius: 6px; background: var(--t-card); border: 1px solid var(--t-card-border); margin-bottom: 7px; overflow: hidden; }
+.graph canvas { width: 100%; height: 100%; cursor: pointer; display: block; }
+.graph .lg { position: absolute; right: 5px; top: 3px; font-size: 9px; color: var(--t-muted); pointer-events: none; }
+.graph .lg i { display: inline-block; width: 8px; height: 2px; margin: 0px 3px 2px 6px; vertical-align: middle; }
+.badge { position: absolute; top: 6px; padding: 2px 6px; border-radius: 4px; background: rgba(0, 0, 0, 0.6); color: rgb(255, 255, 255); font-size: 9.5px; pointer-events: none; }
+.help { color: var(--t-muted); font-size: 9.5px; line-height: 1.45; margin-top: 4px; text-align: center; }
+.ca-pro{display:inline-block;font:700 9px/1 "Segoe UI",-apple-system,sans-serif;letter-spacing:.4px;color:#241a00;background:#f7c765;border-radius:3px;padding:2px 4px;margin-left:6px;vertical-align:middle;flex:none}
+html.in-bar .hd > .t, html.in-bar .hd > .dot, html.in-bar .hd .tt > .t { display: none !important; } html.in-bar .hd { margin-bottom: 6px !important; min-height: 0; }
+</style><link rel="stylesheet" href="demo.css"></head>
+<body class="" data-tool="track" data-state="main">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Motion Tracker</span><span class="n ok" id="mgr" title="Connected to Creative Assistant"><i></i><span id="mgrTxt">Manager</span></span></div>
+  <div class="tabs" id="tabs"><div data-m="track" class="on">⊡ Track &amp; Attach</div><div data-m="stab">▣ Stabilize</div></div>
+  <div class="src">
+    <div class="info"><div class="l">TRACKED CLIP</div><div class="f" id="srcName">Select a video clip</div></div>
+    <div class="btn ghost" id="load" title="Load the selected video clip">Load selected</div>
+  </div>
+  <div class="view" id="view" style="height: 372px;">
+    <canvas id="cv" width="492" height="372" style="width: 492px; height: 372px;" data-pic="track-main-cv.webp"></canvas>
+    <div class="loading" id="loading"><span>Select the video clip on the timeline and press <b>Load selected</b>.</span></div>
+    <div class="zoom hide" id="zoomBox">
+      <div id="hand" title="Hand: drag to move the picture (or hold Space / middle mouse button)">✋</div>
+      <div id="zout" title="Zoom out (−)">−</div>
+      <div class="z" id="zlab">100%</div>
+      <div id="zin" title="Zoom in (+ or mouse wheel)">+</div>
+      <div id="fit" title="Fit the whole picture (F)">Fit</div>
+    </div>
+    <div class="badge hide" id="bBefore" style="left:6px;top:auto;bottom:6px">Before</div>
+    <div class="badge hide" id="bAfter" style="right:6px;top:auto;bottom:6px">After</div>
+    <div class="tip hide" id="tip">Drag a box around what should be followed</div>
+  </div>
+  <div class="time" id="time">
+    <div class="step hide" id="play" title="Play the stabilized result (P)">▶</div>
+    <div class="step" id="prev" title="One frame back (←)">‹</div>
+    <canvas id="scrub" width="418" height="16" data-pic="track-main-scrub.webp"></canvas>
+    <div class="step" id="next" title="One frame forward (→)">›</div>
+    <span class="tc" id="tc">--:--</span>
+  </div>
+  <div class="ctl" id="ctl"><div class="row" id="trackRow">
+    <div class="btn ghost off" id="tBack" title="Track from this frame to the start of the clip">◀ Back</div>
+    <div class="btn off bar" id="tAll" style="flex:1" title="Track from this frame to both ends of the clip"><div class="fill" id="fill"></div><span id="tAllLab" style="position:relative">Track whole clip</span></div>
+    <div class="btn ghost off" id="tFwd" title="Track from this frame to the end of the clip">Fwd ▶</div>
+  </div>
+  <div class="row"><span class="lab">Follow</span>
+    <div class="seg" id="follow"><div data-v="pos" class="on">Position</div><div data-v="scale" class="on">Scale</div><div data-v="rot">Rotation</div></div>
+  </div>
+  <div class="row"><span class="lab">Smoothing</span><input type="range" id="smooth" min="0" max="10" step="1" value="2"><span class="tc" id="smoothV" style="width:14px;text-align:right">2</span></div>
+  <div class="row"><div class="chk" id="blur" title="Adds a Transform effect with a shutter angle, so fast moves get a natural blur"><span></span>Motion blur</div></div>
+  <div class="row"><div class="btn off" id="attach" style="flex:1" title="Select the clip(s) to attach (text, PNG, video) on the timeline, put the playhead where they are lined up, then press">Attach to selected clip</div></div>
+  </div>
+  <div class="ctl hide" id="sctl">
+  <div class="row"><div class="seg" id="sMethod"><div data-v="shake" title="Takes the camera shake out (looks at the whole picture)" class="on">Smooth Shake</div><div data-v="lock" title="Holds one thing (a face, an object) still in the frame: draw a box around it and track it">Lock Object</div></div></div>
+  <div id="lockBox" class="hide">
+    <div id="lockTrackSlot"></div>
+    <div class="row"><span class="lab">Lock</span>
+      <div class="seg sm" id="lLock"><div data-v="pos" title="It stays in the same place" class="on">Position</div><div data-v="scale" title="It keeps the same size (walking closer / away)" class="on">Scale</div><div data-v="rot" title="It stays upright" class="on">Rotation</div></div>
+      <div class="btn ghost" id="lEdit" title="Show the box again to change it (then track again)">▢ Box</div>
+    </div>
+    <div class="row"><span class="lab">Where</span>
+      <div class="seg sm" id="lWhere"><div data-v="keep" title="Where it is on the frame you drew the box" class="on">Where it is</div><div data-v="center" title="Pulled to the middle of the frame">Centre</div></div>
+    </div>
+    <div class="row"><span class="lab">Strength</span><input type="range" id="lStr" min="0" max="100" step="1" value="100"><span class="tc" id="lStrV" style="width:20px;text-align:right">100</span></div>
+  </div>
+  <div class="row shk"><div class="btn bar" id="sAnalyze" style="flex:1" title="Looks at the whole picture of every frame and measures how the camera moved"><div class="fill" id="sFill"></div><span id="sAnalyzeLab" style="position:relative">Analyze the shake</span></div></div>
+  <div class="row shk"><span class="lab">Style</span>
+    <div class="seg sm" id="sPreset"><div data-v="tripod" title="Fully still, as on a tripod">Tripod</div><div data-v="gimbal" title="Smooth moves, as on a gimbal" class="on">Gimbal</div><div data-v="hand" title="Handheld Cinematic: a soft natural sway stays, the shake goes">Cinematic</div><div data-v="walk" title="Walking: the walking bounce goes, the move stays">Walking</div></div>
+  </div>
+  <div class="row shk"><span class="lab">Steady</span>
+    <div class="seg sm" id="sKeep"><div data-v="pos" class="on">Position</div><div data-v="rot" class="on">Rotation</div><div data-v="scale">Scale</div></div>
+  </div>
+  <div class="row shk" id="sSmoothRow"><span class="lab">Smoothness</span><input type="range" id="sSmooth" min="0" max="100" step="1" value="50"><span class="tc" id="sSmoothV" style="width:20px;text-align:right">50</span></div>
+  <div class="row"><span class="lab">Edges</span>
+    <div class="seg sm" id="sEdges"><div data-v="zoom" title="Zoom in just enough to hide the empty edges" class="on">Auto zoom</div><div data-v="both" title="A little zoom, the rest of the edges filled">Zoom + fill</div><div data-v="fill" title="No zoom: the empty edges are filled with the picture's own mirror">Fill</div><div data-v="black" title="No zoom, the edges stay black">Black</div></div>
+  </div>
+  <div class="row hide" id="sFillRow"><span class="lab">Fill with</span>
+    <div class="seg sm" id="sFillWith"><div data-v="mirror" title="The picture's own mirror image at the edges" class="on">Mirror</div><div data-v="blur" title="A blurred, zoomed copy of the clip behind it (put on the track under the clip)">Blur</div></div>
+  </div>
+  <div class="row" id="sZoomRow"><span class="lab">Max zoom</span><input type="range" id="sZmax" min="100" max="150" step="1" value="110"><span class="tc" id="sZmaxV" style="width:30px;text-align:right">110%</span></div>
+  <div class="row" id="sSmartRow"><div class="chk on" id="sSmart" title="Zooms only where the shake needs it, and eases in and out of it"><span></span>Smart zoom (only where needed)</div></div>
+  <div class="warn hide" id="sWarn"></div>
+  <div class="graph hide" id="sGraphBox"><canvas id="sGraph"></canvas><div class="lg"><i style="background:#ff5c5c"></i>shake<i style="background:#46d38a"></i>after<i style="background:#5b9dff"></i>zoom</div></div>
+  <div class="row">
+    <div class="btn off" id="sApply" style="flex:1" title="Writes the stabilize keyframes on this clip (Transform, Offset and 4 Mirror effects; nothing else on the clip changes)">Stabilize clip</div>
+    <div class="btn ghost off" id="sRemove" title="Turns this clip's stabilize off again">Remove</div>
+  </div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+
+<template data-state="main" data-cls="">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Motion Tracker</span><span class="n ok" id="mgr" title="Connected to Creative Assistant"><i></i><span id="mgrTxt">Manager</span></span></div>
+  <div class="tabs" id="tabs"><div data-m="track" class="on">⊡ Track &amp; Attach</div><div data-m="stab">▣ Stabilize</div></div>
+  <div class="src">
+    <div class="info"><div class="l">TRACKED CLIP</div><div class="f" id="srcName">Select a video clip</div></div>
+    <div class="btn ghost" id="load" title="Load the selected video clip">Load selected</div>
+  </div>
+  <div class="view" id="view" style="height: 372px;">
+    <canvas id="cv" width="492" height="372" style="width: 492px; height: 372px;" data-pic="track-main-cv.webp"></canvas>
+    <div class="loading" id="loading"><span>Select the video clip on the timeline and press <b>Load selected</b>.</span></div>
+    <div class="zoom hide" id="zoomBox">
+      <div id="hand" title="Hand: drag to move the picture (or hold Space / middle mouse button)">✋</div>
+      <div id="zout" title="Zoom out (−)">−</div>
+      <div class="z" id="zlab">100%</div>
+      <div id="zin" title="Zoom in (+ or mouse wheel)">+</div>
+      <div id="fit" title="Fit the whole picture (F)">Fit</div>
+    </div>
+    <div class="badge hide" id="bBefore" style="left:6px;top:auto;bottom:6px">Before</div>
+    <div class="badge hide" id="bAfter" style="right:6px;top:auto;bottom:6px">After</div>
+    <div class="tip hide" id="tip">Drag a box around what should be followed</div>
+  </div>
+  <div class="time" id="time">
+    <div class="step hide" id="play" title="Play the stabilized result (P)">▶</div>
+    <div class="step" id="prev" title="One frame back (←)">‹</div>
+    <canvas id="scrub" width="418" height="16" data-pic="track-main-scrub.webp"></canvas>
+    <div class="step" id="next" title="One frame forward (→)">›</div>
+    <span class="tc" id="tc">--:--</span>
+  </div>
+  <div class="ctl" id="ctl"><div class="row" id="trackRow">
+    <div class="btn ghost off" id="tBack" title="Track from this frame to the start of the clip">◀ Back</div>
+    <div class="btn off bar" id="tAll" style="flex:1" title="Track from this frame to both ends of the clip"><div class="fill" id="fill"></div><span id="tAllLab" style="position:relative">Track whole clip</span></div>
+    <div class="btn ghost off" id="tFwd" title="Track from this frame to the end of the clip">Fwd ▶</div>
+  </div>
+  <div class="row"><span class="lab">Follow</span>
+    <div class="seg" id="follow"><div data-v="pos" class="on">Position</div><div data-v="scale" class="on">Scale</div><div data-v="rot">Rotation</div></div>
+  </div>
+  <div class="row"><span class="lab">Smoothing</span><input type="range" id="smooth" min="0" max="10" step="1" value="2"><span class="tc" id="smoothV" style="width:14px;text-align:right">2</span></div>
+  <div class="row"><div class="chk" id="blur" title="Adds a Transform effect with a shutter angle, so fast moves get a natural blur"><span></span>Motion blur</div></div>
+  <div class="row"><div class="btn off" id="attach" style="flex:1" title="Select the clip(s) to attach (text, PNG, video) on the timeline, put the playhead where they are lined up, then press">Attach to selected clip</div></div>
+  </div>
+  <div class="ctl hide" id="sctl">
+  <div class="row"><div class="seg" id="sMethod"><div data-v="shake" title="Takes the camera shake out (looks at the whole picture)" class="on">Smooth Shake</div><div data-v="lock" title="Holds one thing (a face, an object) still in the frame: draw a box around it and track it">Lock Object</div></div></div>
+  <div id="lockBox" class="hide">
+    <div id="lockTrackSlot"></div>
+    <div class="row"><span class="lab">Lock</span>
+      <div class="seg sm" id="lLock"><div data-v="pos" title="It stays in the same place" class="on">Position</div><div data-v="scale" title="It keeps the same size (walking closer / away)" class="on">Scale</div><div data-v="rot" title="It stays upright" class="on">Rotation</div></div>
+      <div class="btn ghost" id="lEdit" title="Show the box again to change it (then track again)">▢ Box</div>
+    </div>
+    <div class="row"><span class="lab">Where</span>
+      <div class="seg sm" id="lWhere"><div data-v="keep" title="Where it is on the frame you drew the box" class="on">Where it is</div><div data-v="center" title="Pulled to the middle of the frame">Centre</div></div>
+    </div>
+    <div class="row"><span class="lab">Strength</span><input type="range" id="lStr" min="0" max="100" step="1" value="100"><span class="tc" id="lStrV" style="width:20px;text-align:right">100</span></div>
+  </div>
+  <div class="row shk"><div class="btn bar" id="sAnalyze" style="flex:1" title="Looks at the whole picture of every frame and measures how the camera moved"><div class="fill" id="sFill"></div><span id="sAnalyzeLab" style="position:relative">Analyze the shake</span></div></div>
+  <div class="row shk"><span class="lab">Style</span>
+    <div class="seg sm" id="sPreset"><div data-v="tripod" title="Fully still, as on a tripod">Tripod</div><div data-v="gimbal" title="Smooth moves, as on a gimbal" class="on">Gimbal</div><div data-v="hand" title="Handheld Cinematic: a soft natural sway stays, the shake goes">Cinematic</div><div data-v="walk" title="Walking: the walking bounce goes, the move stays">Walking</div></div>
+  </div>
+  <div class="row shk"><span class="lab">Steady</span>
+    <div class="seg sm" id="sKeep"><div data-v="pos" class="on">Position</div><div data-v="rot" class="on">Rotation</div><div data-v="scale">Scale</div></div>
+  </div>
+  <div class="row shk" id="sSmoothRow"><span class="lab">Smoothness</span><input type="range" id="sSmooth" min="0" max="100" step="1" value="50"><span class="tc" id="sSmoothV" style="width:20px;text-align:right">50</span></div>
+  <div class="row"><span class="lab">Edges</span>
+    <div class="seg sm" id="sEdges"><div data-v="zoom" title="Zoom in just enough to hide the empty edges" class="on">Auto zoom</div><div data-v="both" title="A little zoom, the rest of the edges filled">Zoom + fill</div><div data-v="fill" title="No zoom: the empty edges are filled with the picture's own mirror">Fill</div><div data-v="black" title="No zoom, the edges stay black">Black</div></div>
+  </div>
+  <div class="row hide" id="sFillRow"><span class="lab">Fill with</span>
+    <div class="seg sm" id="sFillWith"><div data-v="mirror" title="The picture's own mirror image at the edges" class="on">Mirror</div><div data-v="blur" title="A blurred, zoomed copy of the clip behind it (put on the track under the clip)">Blur</div></div>
+  </div>
+  <div class="row" id="sZoomRow"><span class="lab">Max zoom</span><input type="range" id="sZmax" min="100" max="150" step="1" value="110"><span class="tc" id="sZmaxV" style="width:30px;text-align:right">110%</span></div>
+  <div class="row" id="sSmartRow"><div class="chk on" id="sSmart" title="Zooms only where the shake needs it, and eases in and out of it"><span></span>Smart zoom (only where needed)</div></div>
+  <div class="warn hide" id="sWarn"></div>
+  <div class="graph hide" id="sGraphBox"><canvas id="sGraph"></canvas><div class="lg"><i style="background:#ff5c5c"></i>shake<i style="background:#46d38a"></i>after<i style="background:#5b9dff"></i>zoom</div></div>
+  <div class="row">
+    <div class="btn off" id="sApply" style="flex:1" title="Writes the stabilize keyframes on this clip (Transform, Offset and 4 Mirror effects; nothing else on the clip changes)">Stabilize clip</div>
+    <div class="btn ghost off" id="sRemove" title="Turns this clip's stabilize off again">Remove</div>
+  </div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+</template>
+<template data-state="stab" data-cls="">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Motion Tracker</span><span class="n ok" id="mgr" title="Connected to Creative Assistant"><i></i><span id="mgrTxt">Manager</span></span></div>
+  <div class="tabs" id="tabs"><div data-m="track" class="">⊡ Track &amp; Attach</div><div data-m="stab" class="on">▣ Stabilize</div></div>
+  <div class="src">
+    <div class="info"><div class="l">TRACKED CLIP</div><div class="f" id="srcName">Select a video clip</div></div>
+    <div class="btn ghost" id="load" title="Load the selected video clip">Load selected</div>
+  </div>
+  <div class="view" id="view" style="height: 252px;">
+    <canvas id="cv" width="492" height="252" style="width: 492px; height: 252px;" data-pic="track-stab-cv.webp"></canvas>
+    <div class="loading" id="loading"><span>Select the video clip on the timeline and press <b>Load selected</b>.</span></div>
+    <div class="zoom hide" id="zoomBox">
+      <div id="hand" title="Hand: drag to move the picture (or hold Space / middle mouse button)">✋</div>
+      <div id="zout" title="Zoom out (−)">−</div>
+      <div class="z" id="zlab">100%</div>
+      <div id="zin" title="Zoom in (+ or mouse wheel)">+</div>
+      <div id="fit" title="Fit the whole picture (F)">Fit</div>
+    </div>
+    <div class="badge hide" id="bBefore" style="left:6px;top:auto;bottom:6px">Before</div>
+    <div class="badge hide" id="bAfter" style="right:6px;top:auto;bottom:6px">After</div>
+    <div class="tip hide" id="tip">Drag a box around what should be followed</div>
+  </div>
+  <div class="time" id="time">
+    <div class="step" id="play" title="Play the stabilized result (P)">▶</div>
+    <div class="step" id="prev" title="One frame back (←)">‹</div>
+    <canvas id="scrub" width="394" height="16" data-pic="track-stab-scrub.webp"></canvas>
+    <div class="step" id="next" title="One frame forward (→)">›</div>
+    <span class="tc" id="tc">--:--</span>
+  </div>
+  <div class="ctl hide" id="ctl"><div class="row" id="trackRow">
+    <div class="btn ghost off" id="tBack" title="Track from this frame to the start of the clip">◀ Back</div>
+    <div class="btn off bar" id="tAll" style="flex:1" title="Track from this frame to both ends of the clip"><div class="fill" id="fill"></div><span id="tAllLab" style="position:relative">Track whole clip</span></div>
+    <div class="btn ghost off" id="tFwd" title="Track from this frame to the end of the clip">Fwd ▶</div>
+  </div>
+  <div class="row"><span class="lab">Follow</span>
+    <div class="seg" id="follow"><div data-v="pos" class="on">Position</div><div data-v="scale" class="on">Scale</div><div data-v="rot">Rotation</div></div>
+  </div>
+  <div class="row"><span class="lab">Smoothing</span><input type="range" id="smooth" min="0" max="10" step="1" value="2"><span class="tc" id="smoothV" style="width:14px;text-align:right">2</span></div>
+  <div class="row"><div class="chk" id="blur" title="Adds a Transform effect with a shutter angle, so fast moves get a natural blur"><span></span>Motion blur</div></div>
+  <div class="row"><div class="btn off" id="attach" style="flex:1" title="Select the clip(s) to attach (text, PNG, video) on the timeline, put the playhead where they are lined up, then press">Attach to selected clip</div></div>
+  </div>
+  <div class="ctl" id="sctl">
+  <div class="row"><div class="seg" id="sMethod"><div data-v="shake" title="Takes the camera shake out (looks at the whole picture)" class="on">Smooth Shake</div><div data-v="lock" title="Holds one thing (a face, an object) still in the frame: draw a box around it and track it">Lock Object</div></div></div>
+  <div id="lockBox" class="hide">
+    <div id="lockTrackSlot"></div>
+    <div class="row"><span class="lab">Lock</span>
+      <div class="seg sm" id="lLock"><div data-v="pos" title="It stays in the same place" class="on">Position</div><div data-v="scale" title="It keeps the same size (walking closer / away)" class="on">Scale</div><div data-v="rot" title="It stays upright" class="on">Rotation</div></div>
+      <div class="btn ghost off" id="lEdit" title="Show the box again to change it (then track again)">▢ Box</div>
+    </div>
+    <div class="row"><span class="lab">Where</span>
+      <div class="seg sm" id="lWhere"><div data-v="keep" title="Where it is on the frame you drew the box" class="on">Where it is</div><div data-v="center" title="Pulled to the middle of the frame">Centre</div></div>
+    </div>
+    <div class="row"><span class="lab">Strength</span><input type="range" id="lStr" min="0" max="100" step="1" value="100"><span class="tc" id="lStrV" style="width:20px;text-align:right">100</span></div>
+  </div>
+  <div class="row shk"><div class="btn bar off" id="sAnalyze" style="flex:1" title="Looks at the whole picture of every frame and measures how the camera moved"><div class="fill" id="sFill"></div><span id="sAnalyzeLab" style="position:relative">Analyze the shake</span></div></div>
+  <div class="row shk"><span class="lab">Style</span>
+    <div class="seg sm" id="sPreset"><div data-v="tripod" title="Fully still, as on a tripod">Tripod</div><div data-v="gimbal" title="Smooth moves, as on a gimbal" class="on">Gimbal</div><div data-v="hand" title="Handheld Cinematic: a soft natural sway stays, the shake goes">Cinematic</div><div data-v="walk" title="Walking: the walking bounce goes, the move stays">Walking</div></div>
+  </div>
+  <div class="row shk"><span class="lab">Steady</span>
+    <div class="seg sm" id="sKeep"><div data-v="pos" class="on">Position</div><div data-v="rot" class="on">Rotation</div><div data-v="scale">Scale</div></div>
+  </div>
+  <div class="row shk" id="sSmoothRow"><span class="lab">Smoothness</span><input type="range" id="sSmooth" min="0" max="100" step="1" value="50"><span class="tc" id="sSmoothV" style="width:20px;text-align:right">50</span></div>
+  <div class="row"><span class="lab">Edges</span>
+    <div class="seg sm" id="sEdges"><div data-v="zoom" title="Zoom in just enough to hide the empty edges" class="on">Auto zoom</div><div data-v="both" title="A little zoom, the rest of the edges filled">Zoom + fill</div><div data-v="fill" title="No zoom: the empty edges are filled with the picture's own mirror">Fill</div><div data-v="black" title="No zoom, the edges stay black">Black</div></div>
+  </div>
+  <div class="row hide" id="sFillRow"><span class="lab">Fill with</span>
+    <div class="seg sm" id="sFillWith"><div data-v="mirror" title="The picture's own mirror image at the edges" class="on">Mirror</div><div data-v="blur" title="A blurred, zoomed copy of the clip behind it (put on the track under the clip)">Blur</div></div>
+  </div>
+  <div class="row" id="sZoomRow"><span class="lab">Max zoom</span><input type="range" id="sZmax" min="100" max="150" step="1" value="110"><span class="tc" id="sZmaxV" style="width:30px;text-align:right">110%</span></div>
+  <div class="row" id="sSmartRow"><div class="chk on" id="sSmart" title="Zooms only where the shake needs it, and eases in and out of it"><span></span>Smart zoom (only where needed)</div></div>
+  <div class="warn hide" id="sWarn"></div>
+  <div class="graph hide" id="sGraphBox"><canvas id="sGraph"></canvas><div class="lg"><i style="background:#ff5c5c"></i>shake<i style="background:#46d38a"></i>after<i style="background:#5b9dff"></i>zoom</div></div>
+  <div class="row">
+    <div class="btn off" id="sApply" style="flex:1" title="Writes the stabilize keyframes on this clip (Transform, Offset and 4 Mirror effects; nothing else on the clip changes)">Stabilize clip</div>
+    <div class="btn ghost off" id="sRemove" title="Turns this clip's stabilize off again">Remove</div>
+  </div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+</template><script src="demo.js"></script></body></html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="ca-en sbdark in-bar" data-theme="cobalt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EditX</title>
+<style>
+:root, [data-theme="purple"] { --t-card-solid: #252525; --t-seg-on-solid: #3a3a3f; --t-bg: #1e1e1e; --t-bg-solid: #1e1e1e; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #252525; --t-card-border: transparent; --t-card-shadow: none; --t-text: #e4e4e4; --t-muted: #9a9a9a; --t-line: #333333; --t-icon: #e2e2e2; --t-hover: #333333; --t-input: #181818; --t-seg-bg: #2a2a2a; --t-seg-border: transparent; --t-seg-on: #3a3a3f; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #7f60f0; --t-accent-grad: linear-gradient(90deg, #6f63f0, #9b5cf0); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 16px rgba(124, 92, 240, .35); --t-accent-soft: rgba(127, 96, 240, .18); --t-track: #3a3a3a; --t-thumb: #ffffff; --t-fill: #8f7bf5; --t-fill-speech: linear-gradient(90deg, #f5d94e, #e45bbd); --t-fill-music: linear-gradient(90deg, #f08bc8, #f08bc8); --t-fill-bg: linear-gradient(90deg, #8f95ff, #8f95ff); --t-label-speech: #f0a3c9; --t-label-music: #f08bc8; --t-label-bg: #9aa2ff; --t-ok: #3ecf8e; --t-danger: #ff6b6b; --t-radius: 10px; }
+[data-theme="navy"] { --t-card-solid: #2b3448; --t-seg-on-solid: #3a4560; --t-bg: linear-gradient(160deg, #222b3e, #1a2131); --t-bg-solid: #1e2638; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045)); --t-card-border: rgba(255,255,255,.09); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28); --t-text: #e9edf5; --t-muted: rgba(235,240,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #dfe5f2; --t-hover: rgba(255,255,255,.08); --t-input: rgba(0,0,0,.28); --t-seg-bg: rgba(0,0,0,.28); --t-seg-border: rgba(255,255,255,.06); --t-seg-on: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10)); --t-seg-on-text: #ffffff; --t-seg-on-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.3); --t-accent: #1f63d8; --t-accent-grad: linear-gradient(180deg, #2a72ea, #1653c8); --t-accent-text: #e3eeff; --t-accent-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(22,83,200,.45); --t-accent-soft: rgba(42,114,234,.22); --t-track: rgba(255,255,255,.12); --t-thumb: #f4f6fb; --t-fill: #2f8cff; --t-fill-speech: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-music: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-bg: linear-gradient(90deg, #1666e0, #2f8cff); --t-label-speech: #e9edf5; --t-label-music: #e9edf5; --t-label-bg: #e9edf5; --t-ok: #30d158; --t-danger: #ff6b6b; --t-radius: 18px; }
+[data-theme="lime"] { --t-card-solid: #262422; --t-seg-on-solid: #f2f2f2; --t-bg: radial-gradient(140px 180px at 15% 20%, #8a6a4e 0%, transparent 70%),
+    radial-gradient(180px 140px at 90% 85%, #4b5a4a 0%, transparent 70%),
+    radial-gradient(160px 160px at 75% 10%, #c9b89a 0%, transparent 70%),
+    linear-gradient(160deg, #2b2621, #151515); --t-bg-solid: #201d1a; --t-panel-bg: rgba(28,28,30,.55); --t-panel-border: rgba(255,255,255,.12); --t-panel-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.45); --t-panel-blur: blur(22px) saturate(140%); --t-panel-pad: 11px; --t-card: rgba(20,20,22,.55); --t-card-border: rgba(255,255,255,.07); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.06); --t-text: #f2f2f2; --t-muted: rgba(255,255,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #ececec; --t-hover: rgba(255,255,255,.09); --t-input: rgba(0,0,0,.35); --t-seg-bg: rgba(0,0,0,.35); --t-seg-border: rgba(255,255,255,.07); --t-seg-on: #f2f2f2; --t-seg-on-text: #151515; --t-seg-on-shadow: none; --t-accent: #c7f23a; --t-accent-grad: linear-gradient(90deg, #c7f23a, #c7f23a); --t-accent-text: #151515; --t-accent-shadow: 0 6px 18px rgba(199,242,58,.25), inset 0 1px 0 rgba(255,255,255,.5); --t-accent-soft: rgba(199,242,58,.16); --t-track: rgba(255,255,255,.12); --t-thumb: #ffffff; --t-fill: #c7f23a; --t-fill-speech: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-music: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-bg: linear-gradient(90deg, #c7f23a, #c7f23a); --t-label-speech: rgba(255,255,255,.78); --t-label-music: rgba(255,255,255,.78); --t-label-bg: rgba(255,255,255,.78); --t-ok: #c7f23a; --t-danger: #ff6b6b; --t-radius: 14px; }
+[data-theme="classic"] { --t-card-solid: #2c2c2c; --t-seg-on-solid: #6464e8; --t-bg: #232323; --t-bg-solid: #232323; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #2c2c2c; --t-card-border: #3d3d3d; --t-card-shadow: none; --t-text: #e6e6e6; --t-muted: #9a9a9a; --t-line: #3a3a3a; --t-icon: #e2e2e2; --t-hover: #3a3a3a; --t-input: #1b1b1b; --t-seg-bg: #2c2c2c; --t-seg-border: #3d3d3d; --t-seg-on: #6464e8; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #6464e8; --t-accent-grad: linear-gradient(90deg, #6464e8, #6464e8); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(100,100,232,.18); --t-track: #3d3d3d; --t-thumb: #ffffff; --t-fill: #6464e8; --t-fill-speech: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-music: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-bg: linear-gradient(90deg, #6464e8, #6464e8); --t-label-speech: #e6e6e6; --t-label-music: #e6e6e6; --t-label-bg: #e6e6e6; --t-ok: #3ecf8e; --t-danger: #ff8a80; --t-radius: 6px; }
+[data-theme="cobalt"] { --t-card-solid: #111733; --t-seg-on-solid: #1a2cff; --t-bg: radial-gradient(120% 80% at 100% 0%, #0b1150 0%, #070a24 45%, #05061a 100%); --t-bg-solid: #070a24; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #0f1534; --t-card-border: #1c2560; --t-card-shadow: none; --t-text: #eef0ff; --t-muted: #9097c4; --t-line: #1f2858; --t-icon: #e6e9ff; --t-hover: #18205a; --t-input: #0a0f2b; --t-seg-bg: #0c1230; --t-seg-border: #1c2560; --t-seg-on: linear-gradient(135deg, #0a17b8, #1a2cff); --t-seg-on-text: #ffffff; --t-seg-on-shadow: 0 3px 10px rgba(26, 44, 255, .35); --t-accent: #4a62ff; --t-accent-grad: linear-gradient(120deg, #010c71 0%, #0a1ad0 55%, #0000ff 100%); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 18px rgba(0, 0, 255, .38); --t-accent-soft: rgba(34, 56, 255, .2); --t-track: #1c2560; --t-thumb: #ffffff; --t-fill: #3b55ff; --t-fill-speech: linear-gradient(90deg, #6f86ff, #0000ff); --t-fill-music: linear-gradient(90deg, #8fa2ff, #8fa2ff); --t-fill-bg: linear-gradient(90deg, #5d74ff, #5d74ff); --t-label-speech: #9fb0ff; --t-label-music: #b9c4ff; --t-label-bg: #8fa2ff; --t-ok: #3ee0a0; --t-danger: #ff6b7d; --t-radius: 12px; }
+[data-theme="premiere"] { --t-card-solid: #232323; --t-seg-on-solid: #3e3e3e; --t-bg: #1d1d1d; --t-bg-solid: #1d1d1d; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #232323; --t-card-border: transparent; --t-card-shadow: none; --t-text: #d6d6d6; --t-muted: #8f8f8f; --t-line: #2b2b2b; --t-icon: #c8c8c8; --t-hover: #2d2d2d; --t-input: #0e0e0e; --t-seg-bg: #232323; --t-seg-border: transparent; --t-seg-on: #3e3e3e; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #1473e6; --t-accent-grad: linear-gradient(90deg, #1473e6, #1473e6); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(20, 115, 230, .2); --t-track: #4b4b4b; --t-thumb: #d6d6d6; --t-fill: #4b9cf5; --t-fill-speech: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-music: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-bg: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-label-speech: #d6d6d6; --t-label-music: #d6d6d6; --t-label-bg: #d6d6d6; --t-ok: #2d9d78; --t-danger: #e34850; --t-radius: 4px; }
+:where(html.sbdark) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(html.sbdark) ::-webkit-scrollbar-track { background: transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb { background: padding-box rgba(150, 160, 190, 0.32); border-radius: 6px; border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb:hover { background: padding-box rgba(150, 160, 190, 0.55); border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-corner { background: transparent; }
+html { min-height: 100%; background: var(--t-bg); }
+body { margin: 0px; padding: 8px; font: 11px -apple-system, "SF Pro Text", "Segoe UI", sans-serif; color: var(--t-text); user-select: none; }
+.bn { font-family: "Li Ador Noirrit", "Hind Siliguri", "Noto Sans Bengali", "Nirmala UI", sans-serif; }
+.pv { border-radius: 14px; padding: var(--t-panel-pad); background: var(--t-panel-bg); border: 1px solid var(--t-panel-border); box-shadow: var(--t-panel-shadow); backdrop-filter: var(--t-panel-blur); }
+.hd { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.hd .t { font-weight: 600; font-size: 12px; }
+.dot { width: 6px; height: 6px; border-radius: 50%; background: var(--t-accent); flex: 0 0 auto; }
+.hd .n { margin-left: auto; color: var(--t-muted); font-size: 10.5px; display: flex; align-items: center; gap: 4px; }
+.hd .n i { width: 6px; height: 6px; border-radius: 50%; background: var(--t-danger); display: inline-block; }
+.hd .n.ok i { background: var(--t-ok); }
+.gear { cursor: pointer; color: var(--t-muted); font-size: 13px; padding: 0px 2px; }
+.gear:hover { color: var(--t-text); }
+.lab { color: var(--t-muted); font-size: 9.5px; letter-spacing: 0.04em; margin: 8px 0px 4px; }
+.seg { display: flex; padding: 2px; border-radius: 7px; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); flex: 1 1 0%; }
+.seg div { flex: 1 1 0%; text-align: center; padding: 4px 0px; border-radius: 5px; color: var(--t-muted); font-size: 10.5px; cursor: pointer; white-space: nowrap; }
+.seg div:hover { color: var(--t-text); }
+.seg div.on { background: var(--t-seg-on); color: var(--t-seg-on-text); box-shadow: var(--t-seg-on-shadow); }
+[data-theme="navy"] .seg, [data-theme="navy"] .seg div, [data-theme="lime"] .seg, [data-theme="lime"] .seg div { border-radius: 999px; }
+.row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+.row .l { color: var(--t-muted); font-size: 10px; width: 70px; flex: 0 0 auto; }
+.src { display: flex; justify-content: space-between; gap: 6px; background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: 8px; padding: 6px 8px; }
+.src b { font-weight: 600; }
+.mut { color: var(--t-muted); font-size: 10px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; }
+.card { background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: 8px; padding: 4px; cursor: pointer; }
+.card:hover { border-color: var(--t-accent); }
+.card.on { border-color: var(--t-accent); box-shadow: 0 0 0 1px var(--t-accent) inset; }
+.th { height: 30px; border-radius: 5px; background: rgb(0, 0, 0); display: flex; align-items: center; justify-content: center; font-size: 13px; color: rgb(255, 255, 255); overflow: hidden; }
+.th span { display: inline-block; }
+.card .nm { font-size: 9.5px; color: var(--t-muted); text-align: center; margin-top: 3px; white-space: nowrap; }
+.sw { width: 16px; height: 16px; border-radius: 50%; border: 2px solid transparent; cursor: pointer; flex: 0 0 auto; }
+.sw.on { border-color: var(--t-text); }
+.chk { display: flex; gap: 6px; align-items: center; margin-top: 7px; cursor: pointer; }
+.chk span { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--t-seg-border); background: var(--t-input); display: inline-flex; align-items: center; justify-content: center; font-size: 9px; color: var(--t-accent-text, #fff); flex: 0 0 auto; }
+.chk.on span { background: var(--t-accent); border-color: var(--t-accent); }
+.chk.on span::after { content: "✓"; }
+.btn { background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); border-radius: 7px; padding: 7px; text-align: center; font-weight: 600; font-size: 11.5px; cursor: pointer; position: relative; overflow: hidden; }
+.btn:hover { filter: brightness(1.1); }
+.btn.ghost { background: var(--t-seg-bg); color: var(--t-text); border: 1px solid var(--t-seg-border); font-weight: 500; }
+.btn.off { opacity: 0.45; pointer-events: none; }
+.btn .fill { position: absolute; left: 0px; top: 0px; bottom: 0px; width: 0px; background: rgba(255, 255, 255, 0.22); }
+.btn .lb { position: relative; }
+.btns { display: flex; gap: 6px; margin-top: 8px; }
+.btns .btn { flex: 1 1 0%; }
+.sub { color: var(--t-muted); font-size: 10px; text-align: center; min-height: 12px; margin-top: 6px; line-height: 1.4; user-select: text; }
+.sub.err { color: var(--t-danger); }
+.sub.ok { color: var(--t-ok); }
+.list { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; max-height: calc(-170px + 100vh); overflow: auto; }
+.li { display: flex; gap: 7px; background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: 7px; padding: 5px 7px; align-items: flex-start; }
+.li:focus-within { border-color: var(--t-accent); }
+.li .tm { color: var(--t-muted); font-size: 9.5px; width: 34px; flex: 0 0 auto; padding-top: 3px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.li .tm:hover { color: var(--t-accent); }
+.li .tx { font-size: 13.5px; line-height: 1.4; flex: 1 1 0%; outline: none; user-select: text; white-space: pre-wrap; border-radius: 4px; padding: 0px 3px; }
+.li .tx:focus { background: var(--t-input); }
+.li .tx u { text-decoration: none; border-bottom: 1.5px solid rgb(255, 107, 107); background: rgba(255, 92, 92, 0.18); border-radius: 2px; }
+.li .tx i { font-style: normal; border-bottom: 1.5px dotted var(--t-accent); }
+.li .x { color: var(--t-muted); cursor: pointer; font-size: 11px; padding-top: 2px; }
+.li .x:hover { color: var(--t-danger); }
+.keybox { background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: 8px; padding: 8px; margin-bottom: 8px; line-height: 1.5; }
+.keybox input { width: 100%; box-sizing: border-box; margin: 6px 0px; background: var(--t-input); border: 1px solid var(--t-seg-border); border-radius: 6px; color: var(--t-text); font: inherit; padding: 5px 6px; outline: none; }
+.keybox input:focus { border-color: var(--t-accent); }
+.keybox a { color: var(--t-accent); cursor: pointer; text-decoration: underline; }
+.hide { display: none !important; }
+.row input[type="range"] { flex: 1 1 0%; min-width: 60px; accent-color: var(--t-accent); }
+.row .v { width: 34px; text-align: right; color: var(--t-muted); font-size: 10px; flex: 0 0 auto; }
+.seg.multi div b, .seg.multi div i { font-size: 11px; }
+.li .aa { color: var(--t-muted); cursor: pointer; font-size: 10.5px; padding: 1px 4px; border-radius: 4px; border: 1px solid transparent; flex: 0 0 auto; }
+.li .aa:hover, .li .aa.on { color: var(--t-text); border-color: var(--t-accent); }
+.li .chips { flex: 1 1 0%; display: flex; flex-wrap: wrap; gap: 4px; }
+.li .chips span { padding: 1px 6px; border-radius: 4px; background: var(--t-input); cursor: pointer; font-size: 12.5px; line-height: 1.5; }
+.li .chips span:hover { outline: 1px solid var(--t-accent); }
+.li .chips span sup { color: var(--t-accent); font-size: 8.5px; margin-left: 2px; }
+.li .tx em { font-style: normal; color: var(--t-accent); }
+.hsg .th { gap: 4px; font-size: 12.5px; }
+.hsg .th b { font-weight: normal; display: inline-block; }
+.tabs { display: flex; gap: 2px; background: var(--t-seg-bg, #0003); border-radius: 7px; padding: 2px; margin-bottom: 8px; }
+.tabs div { flex: 1 1 0%; text-align: center; padding: 5px 0px; border-radius: 5px; color: var(--t-muted); cursor: pointer; font-weight: 600; font-size: 10.5px; }
+.tabs div.on { background: var(--t-seg-on, var(--t-accent)); color: var(--t-seg-on-text, #fff); }
+.ceLab { display: flex; justify-content: space-between; }
+.ceLab a, .ceNav a { color: var(--t-accent); cursor: pointer; letter-spacing: 0px; }
+.ceFrame { position: relative; height: 200px; border-radius: 8px; overflow: hidden; background: linear-gradient(160deg, rgb(59, 75, 94), rgb(27, 36, 48) 60%, rgb(44, 34, 25)) rgb(17, 17, 17); }
+.ceFrame img { position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: contain; }
+.ceFrame img:not([src]), .ceFrame img[src=""] { display: none; }
+.ceNav { position: absolute; top: 6px; right: 8px; font-size: 9.5px; color: rgb(255, 255, 255); background: rgba(0, 0, 0, 0.533); padding: 1px 7px; border-radius: 9px; display: flex; gap: 6px; z-index: 2; }
+.ceCap { position: absolute; text-align: center; color: rgb(255, 255, 255); font-weight: 600; transform: translate(-50%, -50%); text-shadow: rgba(0, 0, 0, 0.667) 0px 2px 5px; white-space: pre; }
+.ceCap .bg { padding: 0.05em 0.3em; border-radius: 0.25em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ceCap .w { display: inline-block; padding: 0px 0.1em; border-radius: 0.16em; }
+.sw { width: 16px; height: 16px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; box-shadow: rgba(255, 255, 255, 0.267) 0px 0px 0px 1px; box-sizing: border-box; }
+.sw.on { border-color: var(--t-accent); box-shadow: rgb(255, 255, 255) 0px 0px 0px 1px; }
+#ceList .li { cursor: pointer; align-items: center; }
+#ceList .li.on { border-color: var(--t-accent); }
+#ceList .li .tx { font-size: 12.5px; }
+.ca-pro{display:inline-block;font:700 9px/1 "Segoe UI",-apple-system,sans-serif;letter-spacing:.4px;color:#241a00;background:#f7c765;border-radius:3px;padding:2px 4px;margin-left:6px;vertical-align:middle;flex:none}
+html.in-bar .hd > .t, html.in-bar .hd > .dot, html.in-bar .hd .tt > .t { display: none !important; } html.in-bar .hd { margin-bottom: 6px !important; min-height: 0; }
+</style><link rel="stylesheet" href="demo.css"></head>
+<body class="" data-tool="subtitle" data-state="main">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Auto Subtitles</span>
+    <span class="n ok" id="mgr" title="Connected (Gemini key saved)"><i></i><span id="mgrTxt">Gemini</span></span>
+    <span class="gear" id="gear" title="Gemini key">⚙</span></div>
+  <div class="keybox hide" id="keybox">
+    <b>Gemini key</b> (free) — once only.<br>
+    <span class="mut">1. <a id="getKey">Open Google AI Studio</a> and sign in with your Google account.<br>
+    2. Press <b>Create API key</b>, copy it.<br>3. Paste it here and press Save.</span>
+    <input id="keyIn" type="password" placeholder="Paste the key here" autocomplete="off" spellcheck="false" value="">
+    <div class="btns" style="margin-top:2px"><div class="btn ghost" id="keyCancel">Cancel</div><div class="btn" id="keySave">Save</div></div>
+  </div>
+  <div class="tabs" id="tabs"><div data-v="make" class="on">Make captions</div><div data-v="edit">Caption Editor<span class="ca-pro">PRO</span></div></div>
+  <div id="makeBox">
+  <div id="setup">
+    <div class="src"><div><div class="mut">Part</div><b id="srcName">—</b></div><div class="mut" id="srcInfo" style="align-self:center;text-align:right"></div></div>
+    <div class="lab">STYLE</div>
+    <div class="seg" id="mode"><div data-v="reels" class="on">Reels (word colour)</div><div data-v="lines">Lines</div></div>
+    <div class="row" id="wordsRow"><span class="l">Words at once</span><div class="seg" id="words"><div data-v="1">1</div><div data-v="2">2</div><div data-v="3" class="on">3</div><div data-v="4">4</div></div></div>
+    <div class="row hide" id="linesRow"><span class="l">Lines</span><div class="seg" id="lines"><div data-v="1">1 line</div><div data-v="2" class="on">2 lines</div></div></div>
+    <div class="row" title="Every subtitle gets this same size (set by the video's shape). Later: Scale in Effect Controls."><span class="l">Size</span><input type="range" id="size" min="60" max="160" step="5" value="100"><span class="v" id="sizeV">100%</span></div>
+    <div class="row hide" id="gapRow" title="Space between the two lines"><span class="l">Line gap</span><input type="range" id="gap" min="0" max="60" step="2" value="20"><span class="v" id="gapV">20</span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="look"><div data-v="bold" title="Bold"><b>B</b></div><div data-v="italic" title="Italic"><i>I</i></div><div data-v="glow" title="A soft glow in the spoken-word colour">Glow</div></div></div>
+    <div class="lab">ANIMATION</div>
+    <div class="grid bn" id="anims"><div class="card" data-v="none"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card on" data-v="pop"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card" data-v="fade"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card" data-v="fadeup"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card" data-v="bounce"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card" data-v="zoomout"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card" data-v="blur"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card" data-v="typewriter"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="hstyles"><div class="card" data-v="none"><div class="th"><b style="">আমি</b><b style="">তুমি</b></div><div class="nm">None</div></div><div class="card on" data-v="colour"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b></div><div class="nm">Colour</div></div><div class="card" data-v="pop"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.3)">তুমি</b></div><div class="nm">Pop</div></div><div class="card" data-v="box"><div class="th"><b style="">আমি</b><b style="background:#C7F23A;color:#000;border-radius:4px;padding:0 3px">তুমি</b></div><div class="nm">Box</div></div><div class="card" data-v="underline"><div class="th"><b style="">আমি</b><b style="box-shadow:0 2px 0 #C7F23A">তুমি</b></div><div class="nm">Underline</div></div><div class="card" data-v="karaoke"><div class="th"><b style="">আমি</b><b style="background:linear-gradient(90deg,#C7F23A 55%,#fff 55%);-webkit-background-clip:text;color:transparent">তুমি</b></div><div class="nm">Karaoke</div></div><div class="card" data-v="glow"><div class="th"><b style="">আমি</b><b style="text-shadow:0 0 6px #C7F23A,0 0 12px #C7F23A">তুমি</b></div><div class="nm">Glow</div></div><div class="card" data-v="shake"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:rotate(-8deg)">তুমি</b></div><div class="nm">Shake</div></div><div class="card" data-v="outline"><div class="th"><b style="">আমি</b><b style="color:transparent;-webkit-text-stroke:1px #C7F23A">তুমি</b></div><div class="nm">Outline</div></div><div class="card" data-v="dim"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="opacity:.35">সে</b></div><div class="nm">Dim rest</div></div><div class="card" data-v="reveal"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Word by word</div></div><div class="card" data-v="popin"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.15)">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Pop in</div></div></div>
+    <div class="row" id="hiRow"><span class="l">Colour</span><div id="colors" style="display:flex;gap:6px"><span class="sw on" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="lab">COLOUR &amp; PLACE</div>
+    <div class="row"><span class="l">Text colour</span><div id="tcolors" style="display:flex;gap:6px"><span class="sw" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw on" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="pos"><div data-v="top">Top</div><div data-v="middle">Middle</div><div data-v="bottom" class="on">Bottom</div></div></div>
+    <div class="chk" id="box"><span></span>Dark box behind the text</div>
+    <div class="chk on" id="spell" title="A second Gemini pass fixes Bangla spelling (conjuncts, vowel signs, similar letters …) without changing the words"><span></span>Check Bangla spelling</div>
+    <div class="chk on" id="review"><span></span>Check the text before placing</div>
+    <div class="btns"><div class="btn" id="make"><div class="fill" id="fill"></div><span class="lb" id="makeLab">Make subtitles</span></div></div>
+  </div>
+  <div id="reviewBox" class="hide">
+    <div class="mut" id="revInfo"></div>
+    <div class="list bn" id="list"></div>
+    <div class="btns"><div class="btn ghost" id="back">Back</div><div class="btn" id="place"><div class="fill" id="fill2"></div><span class="lb" id="placeLab">Place on timeline</span></div></div>
+  </div>
+  </div>
+  <div id="capEdit" class="hide">
+    <div class="src"><div><div class="mut">Change</div><b id="ceName">—</b></div>
+      <div class="seg" id="ceScope" style="flex:0 0 132px;align-self:center"><div data-v="all">All</div><div data-v="sel">Selected</div></div></div>
+    <div class="lab ceLab"><span>PREVIEW</span><span><a id="ceFrame" title="Take the frame at the playhead again">↻ frame</a></span></div>
+    <div class="ceFrame" id="ceView"><img id="ceImg" alt=""><div class="ceNav"><a id="cePrev">◀</a><span id="ceNo">0 / 0</span><a id="ceNext">▶</a></div><div class="ceCap bn" id="ceCap"></div></div>
+    <div class="lab ceLab"><span>TEXT</span><a id="ceRefresh" title="Read the captions from the timeline again">↻ read again</a></div>
+    <div class="row"><span class="l">Lines</span><div class="seg" id="ceLines"><div data-v="1">1 line</div><div data-v="2">2 lines</div></div></div>
+    <div class="row"><span class="l">Size</span><input type="range" id="ceSize" min="60" max="160" step="5" value="110"><span class="v" id="ceSizeV"></span></div>
+    <div class="row"><span class="l">Line gap</span><input type="range" id="ceGap" min="0" max="60" step="2" value="30"><span class="v" id="ceGapV"></span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="ceLook"><div data-v="bold"><b>B</b></div><div data-v="italic"><i>I</i></div><div data-v="glow">Glow</div></div></div>
+    <div class="row"><span class="l">Text colour</span><div id="ceTcol" style="display:flex;gap:6px"></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="ceHs"></div>
+    <div class="row"><span class="l">Colour</span><div id="ceHcol" style="display:flex;gap:6px"></div></div>
+    <div class="lab">BOX &amp; PLACE</div>
+    <div class="row"><span class="l">Box behind</span><input type="range" id="ceBox" min="0" max="100" step="5" value="50"><span class="v" id="ceBoxV"></span></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="cePos"><div data-v="20">Top</div><div data-v="50">Middle</div><div data-v="78">Bottom</div></div></div>
+    <div class="row"><span class="l">Up / down</span><input type="range" id="ceY" min="5" max="95" step="1" value="50"><span class="v" id="ceYV"></span></div>
+    <div class="lab">ANIMATION <span class="mut" style="letter-spacing:0">· comes in</span></div>
+    <div class="grid bn" id="ceAnims"><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">CAPTIONS <span class="mut" style="letter-spacing:0">· click = go there, type = fix the text</span></div>
+    <div class="list bn" id="ceList" style="max-height:220px"></div>
+    <div class="btns"><div class="btn ghost" id="ceUndo" style="flex: 0 0 auto; padding: 7px 12px; opacity: 0.4;">↶ Undo</div><div class="btn ghost" id="ceGoMake">＋ Make more captions</div></div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+
+<template data-state="main" data-cls="">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Auto Subtitles</span>
+    <span class="n ok" id="mgr" title="Connected (Gemini key saved)"><i></i><span id="mgrTxt">Gemini</span></span>
+    <span class="gear" id="gear" title="Gemini key">⚙</span></div>
+  <div class="keybox hide" id="keybox">
+    <b>Gemini key</b> (free) — once only.<br>
+    <span class="mut">1. <a id="getKey">Open Google AI Studio</a> and sign in with your Google account.<br>
+    2. Press <b>Create API key</b>, copy it.<br>3. Paste it here and press Save.</span>
+    <input id="keyIn" type="password" placeholder="Paste the key here" autocomplete="off" spellcheck="false" value="">
+    <div class="btns" style="margin-top:2px"><div class="btn ghost" id="keyCancel">Cancel</div><div class="btn" id="keySave">Save</div></div>
+  </div>
+  <div class="tabs" id="tabs"><div data-v="make" class="on">Make captions</div><div data-v="edit">Caption Editor<span class="ca-pro">PRO</span></div></div>
+  <div id="makeBox">
+  <div id="setup">
+    <div class="src"><div><div class="mut">Part</div><b id="srcName">—</b></div><div class="mut" id="srcInfo" style="align-self:center;text-align:right"></div></div>
+    <div class="lab">STYLE</div>
+    <div class="seg" id="mode"><div data-v="reels" class="on">Reels (word colour)</div><div data-v="lines">Lines</div></div>
+    <div class="row" id="wordsRow"><span class="l">Words at once</span><div class="seg" id="words"><div data-v="1">1</div><div data-v="2">2</div><div data-v="3" class="on">3</div><div data-v="4">4</div></div></div>
+    <div class="row hide" id="linesRow"><span class="l">Lines</span><div class="seg" id="lines"><div data-v="1">1 line</div><div data-v="2" class="on">2 lines</div></div></div>
+    <div class="row" title="Every subtitle gets this same size (set by the video's shape). Later: Scale in Effect Controls."><span class="l">Size</span><input type="range" id="size" min="60" max="160" step="5" value="100"><span class="v" id="sizeV">100%</span></div>
+    <div class="row hide" id="gapRow" title="Space between the two lines"><span class="l">Line gap</span><input type="range" id="gap" min="0" max="60" step="2" value="20"><span class="v" id="gapV">20</span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="look"><div data-v="bold" title="Bold"><b>B</b></div><div data-v="italic" title="Italic"><i>I</i></div><div data-v="glow" title="A soft glow in the spoken-word colour">Glow</div></div></div>
+    <div class="lab">ANIMATION</div>
+    <div class="grid bn" id="anims"><div class="card" data-v="none"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card on" data-v="pop"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card" data-v="fade"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card" data-v="fadeup"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card" data-v="bounce"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card" data-v="zoomout"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card" data-v="blur"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card" data-v="typewriter"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="hstyles"><div class="card" data-v="none"><div class="th"><b style="">আমি</b><b style="">তুমি</b></div><div class="nm">None</div></div><div class="card on" data-v="colour"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b></div><div class="nm">Colour</div></div><div class="card" data-v="pop"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.3)">তুমি</b></div><div class="nm">Pop</div></div><div class="card" data-v="box"><div class="th"><b style="">আমি</b><b style="background:#C7F23A;color:#000;border-radius:4px;padding:0 3px">তুমি</b></div><div class="nm">Box</div></div><div class="card" data-v="underline"><div class="th"><b style="">আমি</b><b style="box-shadow:0 2px 0 #C7F23A">তুমি</b></div><div class="nm">Underline</div></div><div class="card" data-v="karaoke"><div class="th"><b style="">আমি</b><b style="background:linear-gradient(90deg,#C7F23A 55%,#fff 55%);-webkit-background-clip:text;color:transparent">তুমি</b></div><div class="nm">Karaoke</div></div><div class="card" data-v="glow"><div class="th"><b style="">আমি</b><b style="text-shadow:0 0 6px #C7F23A,0 0 12px #C7F23A">তুমি</b></div><div class="nm">Glow</div></div><div class="card" data-v="shake"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:rotate(-8deg)">তুমি</b></div><div class="nm">Shake</div></div><div class="card" data-v="outline"><div class="th"><b style="">আমি</b><b style="color:transparent;-webkit-text-stroke:1px #C7F23A">তুমি</b></div><div class="nm">Outline</div></div><div class="card" data-v="dim"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="opacity:.35">সে</b></div><div class="nm">Dim rest</div></div><div class="card" data-v="reveal"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Word by word</div></div><div class="card" data-v="popin"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.15)">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Pop in</div></div></div>
+    <div class="row" id="hiRow"><span class="l">Colour</span><div id="colors" style="display:flex;gap:6px"><span class="sw on" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="lab">COLOUR &amp; PLACE</div>
+    <div class="row"><span class="l">Text colour</span><div id="tcolors" style="display:flex;gap:6px"><span class="sw" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw on" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="pos"><div data-v="top">Top</div><div data-v="middle">Middle</div><div data-v="bottom" class="on">Bottom</div></div></div>
+    <div class="chk" id="box"><span></span>Dark box behind the text</div>
+    <div class="chk on" id="spell" title="A second Gemini pass fixes Bangla spelling (conjuncts, vowel signs, similar letters …) without changing the words"><span></span>Check Bangla spelling</div>
+    <div class="chk on" id="review"><span></span>Check the text before placing</div>
+    <div class="btns"><div class="btn" id="make"><div class="fill" id="fill"></div><span class="lb" id="makeLab">Make subtitles</span></div></div>
+  </div>
+  <div id="reviewBox" class="hide">
+    <div class="mut" id="revInfo"></div>
+    <div class="list bn" id="list"></div>
+    <div class="btns"><div class="btn ghost" id="back">Back</div><div class="btn" id="place"><div class="fill" id="fill2"></div><span class="lb" id="placeLab">Place on timeline</span></div></div>
+  </div>
+  </div>
+  <div id="capEdit" class="hide">
+    <div class="src"><div><div class="mut">Change</div><b id="ceName">—</b></div>
+      <div class="seg" id="ceScope" style="flex:0 0 132px;align-self:center"><div data-v="all">All</div><div data-v="sel">Selected</div></div></div>
+    <div class="lab ceLab"><span>PREVIEW</span><span><a id="ceFrame" title="Take the frame at the playhead again">↻ frame</a></span></div>
+    <div class="ceFrame" id="ceView"><img id="ceImg" alt=""><div class="ceNav"><a id="cePrev">◀</a><span id="ceNo">0 / 0</span><a id="ceNext">▶</a></div><div class="ceCap bn" id="ceCap"></div></div>
+    <div class="lab ceLab"><span>TEXT</span><a id="ceRefresh" title="Read the captions from the timeline again">↻ read again</a></div>
+    <div class="row"><span class="l">Lines</span><div class="seg" id="ceLines"><div data-v="1">1 line</div><div data-v="2">2 lines</div></div></div>
+    <div class="row"><span class="l">Size</span><input type="range" id="ceSize" min="60" max="160" step="5" value="110"><span class="v" id="ceSizeV"></span></div>
+    <div class="row"><span class="l">Line gap</span><input type="range" id="ceGap" min="0" max="60" step="2" value="30"><span class="v" id="ceGapV"></span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="ceLook"><div data-v="bold"><b>B</b></div><div data-v="italic"><i>I</i></div><div data-v="glow">Glow</div></div></div>
+    <div class="row"><span class="l">Text colour</span><div id="ceTcol" style="display:flex;gap:6px"></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="ceHs"></div>
+    <div class="row"><span class="l">Colour</span><div id="ceHcol" style="display:flex;gap:6px"></div></div>
+    <div class="lab">BOX &amp; PLACE</div>
+    <div class="row"><span class="l">Box behind</span><input type="range" id="ceBox" min="0" max="100" step="5" value="50"><span class="v" id="ceBoxV"></span></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="cePos"><div data-v="20">Top</div><div data-v="50">Middle</div><div data-v="78">Bottom</div></div></div>
+    <div class="row"><span class="l">Up / down</span><input type="range" id="ceY" min="5" max="95" step="1" value="50"><span class="v" id="ceYV"></span></div>
+    <div class="lab">ANIMATION <span class="mut" style="letter-spacing:0">· comes in</span></div>
+    <div class="grid bn" id="ceAnims"><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">CAPTIONS <span class="mut" style="letter-spacing:0">· click = go there, type = fix the text</span></div>
+    <div class="list bn" id="ceList" style="max-height:220px"></div>
+    <div class="btns"><div class="btn ghost" id="ceUndo" style="flex: 0 0 auto; padding: 7px 12px; opacity: 0.4;">↶ Undo</div><div class="btn ghost" id="ceGoMake">＋ Make more captions</div></div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+</template>
+<template data-state="edit" data-cls="">
+ <div class="pv">
+  <div class="hd"><span class="dot"></span><span class="t">Auto Subtitles</span>
+    <span class="n ok" id="mgr" title="Connected (Gemini key saved)"><i></i><span id="mgrTxt">Gemini</span></span>
+    <span class="gear" id="gear" title="Gemini key">⚙</span></div>
+  <div class="keybox hide" id="keybox">
+    <b>Gemini key</b> (free) — once only.<br>
+    <span class="mut">1. <a id="getKey">Open Google AI Studio</a> and sign in with your Google account.<br>
+    2. Press <b>Create API key</b>, copy it.<br>3. Paste it here and press Save.</span>
+    <input id="keyIn" type="password" placeholder="Paste the key here" autocomplete="off" spellcheck="false" value="">
+    <div class="btns" style="margin-top:2px"><div class="btn ghost" id="keyCancel">Cancel</div><div class="btn" id="keySave">Save</div></div>
+  </div>
+  <div class="tabs" id="tabs"><div data-v="make" class="">Make captions</div><div data-v="edit" class="on">Caption Editor<span class="ca-pro">PRO</span></div></div>
+  <div id="makeBox" class="hide">
+  <div id="setup">
+    <div class="src"><div><div class="mut">Part</div><b id="srcName">—</b></div><div class="mut" id="srcInfo" style="align-self:center;text-align:right"></div></div>
+    <div class="lab">STYLE</div>
+    <div class="seg" id="mode"><div data-v="reels" class="on">Reels (word colour)</div><div data-v="lines">Lines</div></div>
+    <div class="row" id="wordsRow"><span class="l">Words at once</span><div class="seg" id="words"><div data-v="1">1</div><div data-v="2">2</div><div data-v="3" class="on">3</div><div data-v="4">4</div></div></div>
+    <div class="row hide" id="linesRow"><span class="l">Lines</span><div class="seg" id="lines"><div data-v="1">1 line</div><div data-v="2" class="on">2 lines</div></div></div>
+    <div class="row" title="Every subtitle gets this same size (set by the video's shape). Later: Scale in Effect Controls."><span class="l">Size</span><input type="range" id="size" min="60" max="160" step="5" value="100"><span class="v" id="sizeV">100%</span></div>
+    <div class="row hide" id="gapRow" title="Space between the two lines"><span class="l">Line gap</span><input type="range" id="gap" min="0" max="60" step="2" value="20"><span class="v" id="gapV">20</span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="look"><div data-v="bold" title="Bold"><b>B</b></div><div data-v="italic" title="Italic"><i>I</i></div><div data-v="glow" title="A soft glow in the spoken-word colour">Glow</div></div></div>
+    <div class="lab">ANIMATION</div>
+    <div class="grid bn" id="anims"><div class="card" data-v="none"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card on" data-v="pop"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card" data-v="fade"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card" data-v="fadeup"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card" data-v="bounce"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card" data-v="zoomout"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card" data-v="blur"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card" data-v="typewriter"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="hstyles"><div class="card" data-v="none"><div class="th"><b style="">আমি</b><b style="">তুমি</b></div><div class="nm">None</div></div><div class="card on" data-v="colour"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b></div><div class="nm">Colour</div></div><div class="card" data-v="pop"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.3)">তুমি</b></div><div class="nm">Pop</div></div><div class="card" data-v="box"><div class="th"><b style="">আমি</b><b style="background:#C7F23A;color:#000;border-radius:4px;padding:0 3px">তুমি</b></div><div class="nm">Box</div></div><div class="card" data-v="underline"><div class="th"><b style="">আমি</b><b style="box-shadow:0 2px 0 #C7F23A">তুমি</b></div><div class="nm">Underline</div></div><div class="card" data-v="karaoke"><div class="th"><b style="">আমি</b><b style="background:linear-gradient(90deg,#C7F23A 55%,#fff 55%);-webkit-background-clip:text;color:transparent">তুমি</b></div><div class="nm">Karaoke</div></div><div class="card" data-v="glow"><div class="th"><b style="">আমি</b><b style="text-shadow:0 0 6px #C7F23A,0 0 12px #C7F23A">তুমি</b></div><div class="nm">Glow</div></div><div class="card" data-v="shake"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:rotate(-8deg)">তুমি</b></div><div class="nm">Shake</div></div><div class="card" data-v="outline"><div class="th"><b style="">আমি</b><b style="color:transparent;-webkit-text-stroke:1px #C7F23A">তুমি</b></div><div class="nm">Outline</div></div><div class="card" data-v="dim"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="opacity:.35">সে</b></div><div class="nm">Dim rest</div></div><div class="card" data-v="reveal"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Word by word</div></div><div class="card" data-v="popin"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.15)">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Pop in</div></div></div>
+    <div class="row" id="hiRow"><span class="l">Colour</span><div id="colors" style="display:flex;gap:6px"><span class="sw on" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="lab">COLOUR &amp; PLACE</div>
+    <div class="row"><span class="l">Text colour</span><div id="tcolors" style="display:flex;gap:6px"><span class="sw" data-v="#C7F23A" title="#C7F23A" style="background: rgb(199, 242, 58);"></span><span class="sw" data-v="#FFD43B" title="#FFD43B" style="background: rgb(255, 212, 59);"></span><span class="sw" data-v="#4DABF7" title="#4DABF7" style="background: rgb(77, 171, 247);"></span><span class="sw" data-v="#FF6B6B" title="#FF6B6B" style="background: rgb(255, 107, 107);"></span><span class="sw on" data-v="#FFFFFF" title="White" style="background: rgb(255, 255, 255);"></span><span class="sw" data-v="#000000" title="Black" style="background: rgb(0, 0, 0); box-shadow: rgba(255, 255, 255, 0.35) 0px 0px 0px 1px inset;"></span></div></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="pos"><div data-v="top">Top</div><div data-v="middle">Middle</div><div data-v="bottom" class="on">Bottom</div></div></div>
+    <div class="chk" id="box"><span></span>Dark box behind the text</div>
+    <div class="chk on" id="spell" title="A second Gemini pass fixes Bangla spelling (conjuncts, vowel signs, similar letters …) without changing the words"><span></span>Check Bangla spelling</div>
+    <div class="chk on" id="review"><span></span>Check the text before placing</div>
+    <div class="btns"><div class="btn" id="make"><div class="fill" id="fill"></div><span class="lb" id="makeLab">Make subtitles</span></div></div>
+  </div>
+  <div id="reviewBox" class="hide">
+    <div class="mut" id="revInfo"></div>
+    <div class="list bn" id="list"></div>
+    <div class="btns"><div class="btn ghost" id="back">Back</div><div class="btn" id="place"><div class="fill" id="fill2"></div><span class="lb" id="placeLab">Place on timeline</span></div></div>
+  </div>
+  </div>
+  <div id="capEdit" class="">
+    <div class="src"><div><div class="mut">Change</div><b id="ceName">My Reel · 4 captions</b></div>
+      <div class="seg" id="ceScope" style="flex:0 0 132px;align-self:center"><div data-v="all" class="on">All</div><div data-v="sel">Selected (0)</div></div></div>
+    <div class="lab ceLab"><span>PREVIEW</span><span><a id="ceFrame" title="Take the frame at the playhead again">↻ frame</a></span></div>
+    <div class="ceFrame" id="ceView" style="height: 271px;"><img id="ceImg" alt=""><div class="ceNav"><a id="cePrev">◀</a><span id="ceNo">1 / 4</span><a id="ceNext">▶</a></div><div class="ceCap bn" id="ceCap" style="left: 241px; top: 211.38px; font-size: 22.5833px; line-height: 1.22222; color: rgb(255, 255, 255); font-weight: 600; font-style: normal; filter: none; transform: translate(-50%, -50%);"><span class="w" style="">আজকে</span> <span class="w" style="color:#C7F23A">আমরা</span> <span class="w" style="">EditX</span></div></div>
+    <div class="lab ceLab"><span>TEXT</span><a id="ceRefresh" title="Read the captions from the timeline again">↻ read again</a></div>
+    <div class="row"><span class="l">Lines</span><div class="seg" id="ceLines"><div data-v="1" class="on">1 line</div><div data-v="2">2 lines</div></div></div>
+    <div class="row"><span class="l">Size</span><input type="range" id="ceSize" min="60" max="160" step="5" value="100"><span class="v" id="ceSizeV">100%</span></div>
+    <div class="row"><span class="l">Line gap</span><input type="range" id="ceGap" min="0" max="60" step="2" value="20"><span class="v" id="ceGapV">20</span></div>
+    <div class="row"><span class="l">Look</span><div class="seg multi" id="ceLook"><div data-v="bold"><b>B</b></div><div data-v="italic"><i>I</i></div><div data-v="glow">Glow</div></div></div>
+    <div class="row"><span class="l">Text colour</span><div id="ceTcol" style="display:flex;gap:6px"><div class="sw" title="#C7F23A" style="background: rgb(199, 242, 58);"></div><div class="sw" title="#FFD43B" style="background: rgb(255, 212, 59);"></div><div class="sw" title="#4DABF7" style="background: rgb(77, 171, 247);"></div><div class="sw" title="#FF6B6B" style="background: rgb(255, 107, 107);"></div><div class="sw on" title="#FFFFFF" style="background: rgb(255, 255, 255);"></div><div class="sw" title="#000000" style="background: rgb(0, 0, 0);"></div><input type="color" title="Other colour" style="width: 18px; height: 18px; border: 0px; padding: 0px; background: none; cursor: pointer; border-radius: 50%; overflow: hidden;" value="#ffffff"></div></div>
+    <div class="lab">HIGHLIGHT <span class="mut" style="letter-spacing:0">· the spoken word</span></div>
+    <div class="grid bn hsg" id="ceHs"><div class="card"><div class="th"><b style="">আমি</b><b style="">তুমি</b></div><div class="nm">None</div></div><div class="card on"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b></div><div class="nm">Colour</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.3)">তুমি</b></div><div class="nm">Pop</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="background:#C7F23A;color:#000;border-radius:4px;padding:0 3px">তুমি</b></div><div class="nm">Box</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="box-shadow:0 2px 0 #C7F23A">তুমি</b></div><div class="nm">Underline</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="background:linear-gradient(90deg,#C7F23A 55%,#fff 55%);-webkit-background-clip:text;color:transparent">তুমি</b></div><div class="nm">Karaoke</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="text-shadow:0 0 6px #C7F23A,0 0 12px #C7F23A">তুমি</b></div><div class="nm">Glow</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:rotate(-8deg)">তুমি</b></div><div class="nm">Shake</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:transparent;-webkit-text-stroke:1px #C7F23A">তুমি</b></div><div class="nm">Outline</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="opacity:.35">সে</b></div><div class="nm">Dim rest</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:#C7F23A">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Word by word</div></div><div class="card"><div class="th"><b style="">আমি</b><b style="color:#C7F23A;transform:scale(1.15)">তুমি</b><b style="visibility:hidden">সে</b></div><div class="nm">Pop in</div></div></div>
+    <div class="row"><span class="l">Colour</span><div id="ceHcol" style="display:flex;gap:6px"><div class="sw on" title="#C7F23A" style="background: rgb(199, 242, 58);"></div><div class="sw" title="#FFD43B" style="background: rgb(255, 212, 59);"></div><div class="sw" title="#4DABF7" style="background: rgb(77, 171, 247);"></div><div class="sw" title="#FF6B6B" style="background: rgb(255, 107, 107);"></div><div class="sw" title="#FFFFFF" style="background: rgb(255, 255, 255);"></div><div class="sw" title="#000000" style="background: rgb(0, 0, 0);"></div><input type="color" title="Other colour" style="width: 18px; height: 18px; border: 0px; padding: 0px; background: none; cursor: pointer; border-radius: 50%; overflow: hidden;" value="#c7f23a"></div></div>
+    <div class="lab">BOX &amp; PLACE</div>
+    <div class="row"><span class="l">Box behind</span><input type="range" id="ceBox" min="0" max="100" step="5" value="0"><span class="v" id="ceBoxV">Off</span></div>
+    <div class="row"><span class="l">Place</span><div class="seg" id="cePos"><div data-v="20">Top</div><div data-v="50">Middle</div><div data-v="78" class="on">Bottom</div></div></div>
+    <div class="row"><span class="l">Up / down</span><input type="range" id="ceY" min="5" max="95" step="1" value="78"><span class="v" id="ceYV">78%</span></div>
+    <div class="lab">ANIMATION <span class="mut" style="letter-spacing:0">· comes in</span></div>
+    <div class="grid bn" id="ceAnims"><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">None</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Pop</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Fade</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Slide Up</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Bounce</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Zoom</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Blur In</div></div><div class="card"><div class="th"><span>আমি <b style="color:#C7F23A;font-weight:normal">যাব</b></span></div><div class="nm">Typewriter</div></div></div>
+    <div class="lab">CAPTIONS <span class="mut" style="letter-spacing:0">· click = go there, type = fix the text</span></div>
+    <div class="list bn" id="ceList" style="max-height:220px"><div class="li on"><span class="tm">0:00</span><span class="tx" contenteditable="true" spellcheck="false">আজকে আমরা EditX</span></div><div class="li"><span class="tm">0:01</span><span class="tx" contenteditable="true" spellcheck="false">দিয়ে একটা ভিডিও</span></div><div class="li"><span class="tm">0:02</span><span class="tx" contenteditable="true" spellcheck="false">বানিয়ে দেখবো</span></div><div class="li"><span class="tm">0:04</span><span class="tx" contenteditable="true" spellcheck="false">চলুন শুরু করা যাক</span></div></div>
+    <div class="btns"><div class="btn ghost" id="ceUndo" style="flex: 0 0 auto; padding: 7px 12px; opacity: 0.4;">↶ Undo</div><div class="btn ghost" id="ceGoMake">＋ Make more captions</div></div>
+  </div>
+  <div class="sub" id="sub"></div>
+ </div>
+</template><script src="demo.js"></script></body></html>

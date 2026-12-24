@@ -1,0 +1,11 @@
+/* only for the web page: nothing here changes how the panel looks */
+[data-tool]{cursor:default}.s-row,.tool,.qchip,.card,.tab,.cat,.chip,.seg>*,.mode>*,.tabs>*,.kind>*,.src>[data-s],.tl,.tb,.ib,.ac,.ct,.li,.chk,.sw,.btn,.go,.tile,.pre,.ln,.st{cursor:pointer}
+canvas,input[type=range]{touch-action:pan-y}#g,#hA,#hB{touch-action:none}
+/* phone: the plugin's own narrow row on top, the open tool under it */
+body[data-tool="bar-s"]{display:flex;flex-direction:column;--tw:34px;--th:34px;--ti:21px;--tl:28px}
+body[data-tool="bar-s"] #side,body[data-tool="bar-s"] #sideOpen,body[data-tool="bar-s"] #quick{display:none!important}
+body[data-tool="bar-s"] .bar{flex:0 0 46px;height:46px;width:100%;max-width:none;flex-direction:row;padding:0 6px;border-bottom:1px solid var(--t-line)}
+body[data-tool="bar-s"] #tools{display:flex;flex:1 1 0%;min-width:0;height:100%;width:auto;flex-direction:row;align-items:center;justify-content:flex-start;gap:2px;padding:0;overflow:auto hidden;scrollbar-width:none}
+body[data-tool="bar-s"] .tool{flex:0 0 auto}body[data-tool="bar-s"] .sep{flex:0 0 1px;width:1px;height:24px;margin:0 3px}
+body[data-tool="bar-s"] #host{display:flex;flex:1 1 0%;min-height:0;flex-direction:column}
+:focus-visible{outline:2px solid #6d8bff;outline-offset:1px}

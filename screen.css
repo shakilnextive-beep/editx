@@ -1,0 +1,4 @@
+/* Try it yourself: the real look of EditX (panel/, made by make-panel.js), scaled by screen.js so all of it fits on the screen */
+.plug{position:relative;margin-inline:auto;overflow:hidden;border-radius:10px;background:#04061a;box-shadow:0 0 0 1px #3a48b0,0 24px 60px #0006;height:min(720px,calc(100vh - 170px));width:min(100%,860px)}
+.plug iframe{display:block;border:0;transform-origin:0 0;background:#04061a}
+.plug+.hint{margin:14px auto 0;text-align:center;min-height:3em}

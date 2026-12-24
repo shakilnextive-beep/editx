@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html class="ca-en sbdark in-bar" data-theme="cobalt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EditX</title>
+<style>
+:root, [data-theme="purple"] { --t-card-solid: #252525; --t-seg-on-solid: #3a3a3f; --t-bg: #1e1e1e; --t-bg-solid: #1e1e1e; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #252525; --t-card-border: transparent; --t-card-shadow: none; --t-text: #e4e4e4; --t-muted: #9a9a9a; --t-line: #333333; --t-icon: #e2e2e2; --t-hover: #333333; --t-input: #181818; --t-seg-bg: #2a2a2a; --t-seg-border: transparent; --t-seg-on: #3a3a3f; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #7f60f0; --t-accent-grad: linear-gradient(90deg, #6f63f0, #9b5cf0); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 16px rgba(124, 92, 240, .35); --t-accent-soft: rgba(127, 96, 240, .18); --t-track: #3a3a3a; --t-thumb: #ffffff; --t-fill: #8f7bf5; --t-fill-speech: linear-gradient(90deg, #f5d94e, #e45bbd); --t-fill-music: linear-gradient(90deg, #f08bc8, #f08bc8); --t-fill-bg: linear-gradient(90deg, #8f95ff, #8f95ff); --t-label-speech: #f0a3c9; --t-label-music: #f08bc8; --t-label-bg: #9aa2ff; --t-ok: #3ecf8e; --t-danger: #ff6b6b; --t-radius: 10px; }
+[data-theme="navy"] { --t-card-solid: #2b3448; --t-seg-on-solid: #3a4560; --t-bg: linear-gradient(160deg, #222b3e, #1a2131); --t-bg-solid: #1e2638; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045)); --t-card-border: rgba(255,255,255,.09); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28); --t-text: #e9edf5; --t-muted: rgba(235,240,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #dfe5f2; --t-hover: rgba(255,255,255,.08); --t-input: rgba(0,0,0,.28); --t-seg-bg: rgba(0,0,0,.28); --t-seg-border: rgba(255,255,255,.06); --t-seg-on: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10)); --t-seg-on-text: #ffffff; --t-seg-on-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.3); --t-accent: #1f63d8; --t-accent-grad: linear-gradient(180deg, #2a72ea, #1653c8); --t-accent-text: #e3eeff; --t-accent-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(22,83,200,.45); --t-accent-soft: rgba(42,114,234,.22); --t-track: rgba(255,255,255,.12); --t-thumb: #f4f6fb; --t-fill: #2f8cff; --t-fill-speech: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-music: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-bg: linear-gradient(90deg, #1666e0, #2f8cff); --t-label-speech: #e9edf5; --t-label-music: #e9edf5; --t-label-bg: #e9edf5; --t-ok: #30d158; --t-danger: #ff6b6b; --t-radius: 18px; }
+[data-theme="lime"] { --t-card-solid: #262422; --t-seg-on-solid: #f2f2f2; --t-bg: radial-gradient(140px 180px at 15% 20%, #8a6a4e 0%, transparent 70%),
+    radial-gradient(180px 140px at 90% 85%, #4b5a4a 0%, transparent 70%),
+    radial-gradient(160px 160px at 75% 10%, #c9b89a 0%, transparent 70%),
+    linear-gradient(160deg, #2b2621, #151515); --t-bg-solid: #201d1a; --t-panel-bg: rgba(28,28,30,.55); --t-panel-border: rgba(255,255,255,.12); --t-panel-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.45); --t-panel-blur: blur(22px) saturate(140%); --t-panel-pad: 11px; --t-card: rgba(20,20,22,.55); --t-card-border: rgba(255,255,255,.07); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.06); --t-text: #f2f2f2; --t-muted: rgba(255,255,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #ececec; --t-hover: rgba(255,255,255,.09); --t-input: rgba(0,0,0,.35); --t-seg-bg: rgba(0,0,0,.35); --t-seg-border: rgba(255,255,255,.07); --t-seg-on: #f2f2f2; --t-seg-on-text: #151515; --t-seg-on-shadow: none; --t-accent: #c7f23a; --t-accent-grad: linear-gradient(90deg, #c7f23a, #c7f23a); --t-accent-text: #151515; --t-accent-shadow: 0 6px 18px rgba(199,242,58,.25), inset 0 1px 0 rgba(255,255,255,.5); --t-accent-soft: rgba(199,242,58,.16); --t-track: rgba(255,255,255,.12); --t-thumb: #ffffff; --t-fill: #c7f23a; --t-fill-speech: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-music: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-bg: linear-gradient(90deg, #c7f23a, #c7f23a); --t-label-speech: rgba(255,255,255,.78); --t-label-music: rgba(255,255,255,.78); --t-label-bg: rgba(255,255,255,.78); --t-ok: #c7f23a; --t-danger: #ff6b6b; --t-radius: 14px; }
+[data-theme="classic"] { --t-card-solid: #2c2c2c; --t-seg-on-solid: #6464e8; --t-bg: #232323; --t-bg-solid: #232323; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #2c2c2c; --t-card-border: #3d3d3d; --t-card-shadow: none; --t-text: #e6e6e6; --t-muted: #9a9a9a; --t-line: #3a3a3a; --t-icon: #e2e2e2; --t-hover: #3a3a3a; --t-input: #1b1b1b; --t-seg-bg: #2c2c2c; --t-seg-border: #3d3d3d; --t-seg-on: #6464e8; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #6464e8; --t-accent-grad: linear-gradient(90deg, #6464e8, #6464e8); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(100,100,232,.18); --t-track: #3d3d3d; --t-thumb: #ffffff; --t-fill: #6464e8; --t-fill-speech: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-music: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-bg: linear-gradient(90deg, #6464e8, #6464e8); --t-label-speech: #e6e6e6; --t-label-music: #e6e6e6; --t-label-bg: #e6e6e6; --t-ok: #3ecf8e; --t-danger: #ff8a80; --t-radius: 6px; }
+[data-theme="cobalt"] { --t-card-solid: #111733; --t-seg-on-solid: #1a2cff; --t-bg: radial-gradient(120% 80% at 100% 0%, #0b1150 0%, #070a24 45%, #05061a 100%); --t-bg-solid: #070a24; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #0f1534; --t-card-border: #1c2560; --t-card-shadow: none; --t-text: #eef0ff; --t-muted: #9097c4; --t-line: #1f2858; --t-icon: #e6e9ff; --t-hover: #18205a; --t-input: #0a0f2b; --t-seg-bg: #0c1230; --t-seg-border: #1c2560; --t-seg-on: linear-gradient(135deg, #0a17b8, #1a2cff); --t-seg-on-text: #ffffff; --t-seg-on-shadow: 0 3px 10px rgba(26, 44, 255, .35); --t-accent: #4a62ff; --t-accent-grad: linear-gradient(120deg, #010c71 0%, #0a1ad0 55%, #0000ff 100%); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 18px rgba(0, 0, 255, .38); --t-accent-soft: rgba(34, 56, 255, .2); --t-track: #1c2560; --t-thumb: #ffffff; --t-fill: #3b55ff; --t-fill-speech: linear-gradient(90deg, #6f86ff, #0000ff); --t-fill-music: linear-gradient(90deg, #8fa2ff, #8fa2ff); --t-fill-bg: linear-gradient(90deg, #5d74ff, #5d74ff); --t-label-speech: #9fb0ff; --t-label-music: #b9c4ff; --t-label-bg: #8fa2ff; --t-ok: #3ee0a0; --t-danger: #ff6b7d; --t-radius: 12px; }
+[data-theme="premiere"] { --t-card-solid: #232323; --t-seg-on-solid: #3e3e3e; --t-bg: #1d1d1d; --t-bg-solid: #1d1d1d; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #232323; --t-card-border: transparent; --t-card-shadow: none; --t-text: #d6d6d6; --t-muted: #8f8f8f; --t-line: #2b2b2b; --t-icon: #c8c8c8; --t-hover: #2d2d2d; --t-input: #0e0e0e; --t-seg-bg: #232323; --t-seg-border: transparent; --t-seg-on: #3e3e3e; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #1473e6; --t-accent-grad: linear-gradient(90deg, #1473e6, #1473e6); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(20, 115, 230, .2); --t-track: #4b4b4b; --t-thumb: #d6d6d6; --t-fill: #4b9cf5; --t-fill-speech: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-music: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-bg: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-label-speech: #d6d6d6; --t-label-music: #d6d6d6; --t-label-bg: #d6d6d6; --t-ok: #2d9d78; --t-danger: #e34850; --t-radius: 4px; }
+:where(html.sbdark) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(html.sbdark) ::-webkit-scrollbar-track { background: transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb { background: padding-box rgba(150, 160, 190, 0.32); border-radius: 6px; border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb:hover { background: padding-box rgba(150, 160, 190, 0.55); border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-corner { background: transparent; }
+html, body { margin: 0px; height: 100%; background: var(--t-bg); }
+body { font: 12px -apple-system, "Segoe UI", "Li Ador Noirrit", "Noto Sans Bengali", "Nirmala UI", sans-serif; color: var(--t-text); user-select: none; }
+.wrap { padding: 12px; box-sizing: border-box; min-height: 100%; }
+@media (min-width: 640px) {
+  .wrap { display: grid; grid-template-columns: minmax(0px, 1fr) minmax(260px, 340px); gap: 20px; align-items: start; height: 100%; }
+  .side { border-left: 1px solid var(--t-line); padding-left: 20px; }
+  canvas { height: clamp(90px, -210px + 100vh, 360px) !important; }
+}
+.head { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.head b { font-size: 14px; }
+.head .info { margin-left: auto; color: var(--t-muted); font-size: 11px; }
+.lb { display: flex; justify-content: space-between; color: var(--t-muted); margin: 12px 0px 5px; }
+.lb b { color: var(--t-text); font-weight: 600; }
+canvas { width: 100%; height: clamp(64px, 18vh, 120px); display: block; background: var(--t-card); border-radius: 8px; }
+input[type="range"] { width: 100%; accent-color: var(--t-accent); }
+.stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.stat { background: var(--t-card); border-radius: 8px; padding: 8px; }
+.stat div { color: var(--t-muted); }
+.stat b { font-size: 16px; font-weight: 600; }
+.stat b.good { color: rgb(79, 209, 165); }
+.btn { margin-top: 12px; text-align: center; padding: 9px; border-radius: 8px; background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); font-weight: 600; cursor: pointer; }
+.btn.off { opacity: 0.45; pointer-events: none; }
+.ghost { margin-top: 8px; text-align: center; padding: 7px; border-radius: 8px; border: 1px solid var(--t-line); color: var(--t-muted); cursor: pointer; }
+.msg { margin-top: 10px; min-height: 16px; color: var(--t-muted); text-align: center; line-height: 1.5; }
+.msg.err { color: rgb(255, 138, 128); }
+.msg.ok { color: rgb(79, 209, 165); }
+.wv { position: relative; cursor: pointer; }
+.phl { position: absolute; top: 0px; bottom: 0px; width: 2px; margin-left: -1px; background: rgb(255, 255, 255); display: none; pointer-events: none; }
+.play { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+.pb { width: 30px; height: 30px; border-radius: 50%; background: var(--t-accent-grad, var(--t-accent)); color: var(--t-accent-text, #fff); display: flex; align-items: center; justify-content: center; cursor: pointer; flex: 0 0 auto; }
+.pb.off { opacity: 0.4; pointer-events: none; }
+.mode { display: flex; background: var(--t-seg-bg); border: 1px solid var(--t-line); border-radius: 7px; padding: 2px; }
+.mode span { padding: 3px 8px; border-radius: 5px; color: var(--t-muted); cursor: pointer; }
+.mode span.on { background: var(--t-seg-on); color: var(--t-seg-on-text, #fff); }
+.ub { width: 28px; height: 26px; border-radius: 6px; border: 1px solid var(--t-line); display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 15px; color: var(--t-text); }
+.ub.off { opacity: 0.35; pointer-events: none; }
+#undo { margin-left: auto; }
+.ptime { margin-left: auto; color: var(--t-muted); font-variant-numeric: tabular-nums; }
+.auto { margin-left: 6px; padding: 1px 7px; border-radius: 9px; border: 1px solid var(--t-line); color: var(--t-muted); cursor: pointer; font-size: 10px; }
+.auto.on { background: var(--t-accent); border-color: var(--t-accent); color: var(--t-accent-text, #fff); }
+.opts { background: var(--t-card); border-radius: 8px; padding: 2px 10px; }
+.li { border-bottom: 1px solid var(--t-line); padding: 8px 0px; }
+.li:last-child { border-bottom: 0px; }
+.lr { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.lr svg { flex: 0 0 auto; color: var(--t-muted); }
+.li.on .lr svg { color: var(--t-accent); }
+.lr .nm { font-weight: 600; }
+.lr .vl { color: var(--t-muted); font-size: 11px; }
+.sw { margin-left: auto; width: 28px; height: 16px; border-radius: 9px; background: var(--t-line); position: relative; flex: 0 0 auto; transition: background 0.15s; }
+.sw::after { content: ""; position: absolute; top: 2px; left: 2px; width: 12px; height: 12px; border-radius: 50%; background: rgb(255, 255, 255); transition: left 0.15s; }
+.li.on .sw { background: var(--t-accent); }
+.li.on .sw::after { left: 14px; }
+.li.lock .lr { cursor: default; }
+.li.lock .sw { opacity: 0.6; }
+.sub { display: none; margin: 7px 0px 0px 26px; color: var(--t-muted); font-size: 11px; line-height: 1.4; }
+.li.on .sub { display: block; }
+.sub .mode { display: inline-flex; margin: 0px 6px 4px 0px; }
+.sub .mode span { padding: 2px 7px; font-size: 11px; }
+.ca-pro{display:inline-block;font:700 9px/1 "Segoe UI",-apple-system,sans-serif;letter-spacing:.4px;color:#241a00;background:#f7c765;border-radius:3px;padding:2px 4px;margin-left:6px;vertical-align:middle;flex:none}
+html.in-bar .hd > .t, html.in-bar .hd > .dot, html.in-bar .hd .tt > .t { display: none !important; } html.in-bar .hd { margin-bottom: 6px !important; min-height: 0; }
+</style><link rel="stylesheet" href="demo.css"></head>
+<body class="" data-tool="silent" data-state="main">
+  <div class="wrap">
+   <div class="main">
+    <div class="head">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.6"></circle><circle cx="6" cy="18" r="2.6"></circle><path d="M8.2 7.6L19 17M8.2 16.4L19 7"></path></svg>
+      <b>Silence Cut</b><span class="info" id="info">—</span>
+    </div>
+    <div class="lb"><span>Red = will be cut · drag on the waveform to mark</span><span id="dur"></span></div>
+    <div class="wv"><canvas id="wave" width="471" height="120" data-pic="silent-main-wave.webp"></canvas><div class="phl" id="phl"></div></div>
+    <div class="play">
+      <div class="pb off" id="play" title="Listen (Space)"><svg id="pIcon" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"></path></svg></div>
+      <div class="mode" id="pmode"><span class="on" data-m="after">After cut</span><span data-m="all">All</span></div>
+      <span class="ptime" id="ptime">0:00 / 0:00</span>
+    </div>
+    <div class="play">
+      <div class="mode" id="tool"><span class="on" data-t="add">✂ Mark red</span><span data-t="keep">⌫ Clear red</span></div>
+      <div class="ub off" id="undo" title="Undo (Alt+Z)">↶</div>
+      <div class="ub off" id="redo" title="Redo (Alt+Shift+Z)">↷</div>
+    </div>
+   </div>
+   <div class="side">
+    <div class="lb"><span>How quiet counts as "silent" <span class="auto on" id="auto">Auto</span></span><b id="tv">-40 dB</b></div>
+    <input type="range" id="th" min="-60" max="-15" step="1" value="-40">
+    <div class="lb"><span>Shortest silence to cut</span><b id="mv">0.5 s</b></div>
+    <input type="range" id="min" min="0.2" max="2" step="0.1" value="0.5">
+    <div class="lb"><span>Keep a little before and after speech</span><b id="pv">0.10 s</b></div>
+    <input type="range" id="pad" min="0" max="0.5" step="0.05" value="0.1">
+    <div class="lb"><span>Along with the cut</span></div>
+    <div class="opts">
+      <div class="li on lock">
+        <div class="lr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="6" cy="6" r="2.6"></circle><circle cx="6" cy="18" r="2.6"></circle><path d="M8.2 7.6L19 17M8.2 16.4L19 7"></path></svg><span class="nm">Silence Cut</span><span class="vl">Always</span><div class="sw"></div></div>
+      </div>
+      <div class="li" id="o-zoom">
+        <div class="lr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"></circle><path d="M15.5 15.5L20 20M8 10.5h5M10.5 8v5"></path></svg><span class="nm">Jump Cut Zoom<span class="ca-pro">PRO</span></span><span class="vl" id="zv"></span><div class="sw"></div></div>
+        <div class="sub"><div class="mode" data-o="zoom"><span data-v="105">105%</span><span data-v="110" class="on">110%</span><span data-v="115">115%</span><span data-v="120">120%</span></div><br>Every second piece gets slightly bigger, so the jump at the cut is not noticed.</div>
+      </div>
+      <div class="li" id="o-smooth">
+        <div class="lr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M3 12c2.5-6 5.5-6 9 0s6.5 6 9 0"></path></svg><span class="nm">Smooth Cut<span class="ca-pro">PRO</span></span><span class="vl" id="smv"></span><div class="sw"></div></div>
+        <div class="sub"><div class="mode" data-o="smooth"><span data-v="0.02">Short</span><span data-v="0.05" class="on">Medium</span><span data-v="0.1">Long</span></div><br>Blends the sound softly at each cut, so there is no click.</div>
+      </div>
+      <div class="li" id="o-jl">
+        <div class="lr"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8l-4 4 4 4M17 8l4 4-4 4M3 12h18"></path></svg><span class="nm">J/L Cut<span class="ca-pro">PRO</span></span><span class="vl" id="jlv"></span><div class="sw"></div></div>
+        <div class="sub"><div class="mode" data-o="side"><span data-v="J" class="on">J — sound first</span><span data-v="L">L — picture first</span></div><div class="mode" data-o="frames"><span data-v="3">3</span><span data-v="6" class="on">6</span><span data-v="10">10 frames</span></div><br>Cuts sound and picture a few frames apart instead of together, so speech feels natural. No word gets cut.</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><div>Silent parts</div><b id="cnt">0</b></div>
+      <div class="stat"><div>Length: before → after</div><b class="good" id="len">0:00 → 0:00</b><div id="save" style="font-size:11px"></div></div>
+    </div>
+    <div class="btn off" id="cut">Cut — remove silent parts and close the gaps</div>
+    <div class="ghost" id="read">Read the selected clips again</div>
+    <div class="msg err" id="msg">Open this inside Premiere.</div>
+   </div>
+  </div>
+
+<script src="demo.js"></script></body></html>

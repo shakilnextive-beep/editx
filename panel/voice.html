@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html class="ca-en sbdark in-bar" data-theme="cobalt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>EditX</title>
+<style>
+:root, [data-theme="purple"] { --t-card-solid: #252525; --t-seg-on-solid: #3a3a3f; --t-bg: #1e1e1e; --t-bg-solid: #1e1e1e; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #252525; --t-card-border: transparent; --t-card-shadow: none; --t-text: #e4e4e4; --t-muted: #9a9a9a; --t-line: #333333; --t-icon: #e2e2e2; --t-hover: #333333; --t-input: #181818; --t-seg-bg: #2a2a2a; --t-seg-border: transparent; --t-seg-on: #3a3a3f; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #7f60f0; --t-accent-grad: linear-gradient(90deg, #6f63f0, #9b5cf0); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 16px rgba(124, 92, 240, .35); --t-accent-soft: rgba(127, 96, 240, .18); --t-track: #3a3a3a; --t-thumb: #ffffff; --t-fill: #8f7bf5; --t-fill-speech: linear-gradient(90deg, #f5d94e, #e45bbd); --t-fill-music: linear-gradient(90deg, #f08bc8, #f08bc8); --t-fill-bg: linear-gradient(90deg, #8f95ff, #8f95ff); --t-label-speech: #f0a3c9; --t-label-music: #f08bc8; --t-label-bg: #9aa2ff; --t-ok: #3ecf8e; --t-danger: #ff6b6b; --t-radius: 10px; }
+[data-theme="navy"] { --t-card-solid: #2b3448; --t-seg-on-solid: #3a4560; --t-bg: linear-gradient(160deg, #222b3e, #1a2131); --t-bg-solid: #1e2638; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: linear-gradient(180deg, rgba(255,255,255,.085), rgba(255,255,255,.045)); --t-card-border: rgba(255,255,255,.09); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.10), 0 6px 18px rgba(0,0,0,.28); --t-text: #e9edf5; --t-muted: rgba(235,240,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #dfe5f2; --t-hover: rgba(255,255,255,.08); --t-input: rgba(0,0,0,.28); --t-seg-bg: rgba(0,0,0,.28); --t-seg-border: rgba(255,255,255,.06); --t-seg-on: linear-gradient(180deg, rgba(255,255,255,.18), rgba(255,255,255,.10)); --t-seg-on-text: #ffffff; --t-seg-on-shadow: inset 0 1px 0 rgba(255,255,255,.18), 0 2px 6px rgba(0,0,0,.3); --t-accent: #1f63d8; --t-accent-grad: linear-gradient(180deg, #2a72ea, #1653c8); --t-accent-text: #e3eeff; --t-accent-shadow: inset 0 1px 0 rgba(255,255,255,.22), 0 6px 16px rgba(22,83,200,.45); --t-accent-soft: rgba(42,114,234,.22); --t-track: rgba(255,255,255,.12); --t-thumb: #f4f6fb; --t-fill: #2f8cff; --t-fill-speech: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-music: linear-gradient(90deg, #1666e0, #2f8cff); --t-fill-bg: linear-gradient(90deg, #1666e0, #2f8cff); --t-label-speech: #e9edf5; --t-label-music: #e9edf5; --t-label-bg: #e9edf5; --t-ok: #30d158; --t-danger: #ff6b6b; --t-radius: 18px; }
+[data-theme="lime"] { --t-card-solid: #262422; --t-seg-on-solid: #f2f2f2; --t-bg: radial-gradient(140px 180px at 15% 20%, #8a6a4e 0%, transparent 70%),
+    radial-gradient(180px 140px at 90% 85%, #4b5a4a 0%, transparent 70%),
+    radial-gradient(160px 160px at 75% 10%, #c9b89a 0%, transparent 70%),
+    linear-gradient(160deg, #2b2621, #151515); --t-bg-solid: #201d1a; --t-panel-bg: rgba(28,28,30,.55); --t-panel-border: rgba(255,255,255,.12); --t-panel-shadow: inset 0 1px 0 rgba(255,255,255,.14), 0 10px 30px rgba(0,0,0,.45); --t-panel-blur: blur(22px) saturate(140%); --t-panel-pad: 11px; --t-card: rgba(20,20,22,.55); --t-card-border: rgba(255,255,255,.07); --t-card-shadow: inset 0 1px 0 rgba(255,255,255,.06); --t-text: #f2f2f2; --t-muted: rgba(255,255,255,.55); --t-line: rgba(255,255,255,.08); --t-icon: #ececec; --t-hover: rgba(255,255,255,.09); --t-input: rgba(0,0,0,.35); --t-seg-bg: rgba(0,0,0,.35); --t-seg-border: rgba(255,255,255,.07); --t-seg-on: #f2f2f2; --t-seg-on-text: #151515; --t-seg-on-shadow: none; --t-accent: #c7f23a; --t-accent-grad: linear-gradient(90deg, #c7f23a, #c7f23a); --t-accent-text: #151515; --t-accent-shadow: 0 6px 18px rgba(199,242,58,.25), inset 0 1px 0 rgba(255,255,255,.5); --t-accent-soft: rgba(199,242,58,.16); --t-track: rgba(255,255,255,.12); --t-thumb: #ffffff; --t-fill: #c7f23a; --t-fill-speech: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-music: linear-gradient(90deg, #c7f23a, #c7f23a); --t-fill-bg: linear-gradient(90deg, #c7f23a, #c7f23a); --t-label-speech: rgba(255,255,255,.78); --t-label-music: rgba(255,255,255,.78); --t-label-bg: rgba(255,255,255,.78); --t-ok: #c7f23a; --t-danger: #ff6b6b; --t-radius: 14px; }
+[data-theme="classic"] { --t-card-solid: #2c2c2c; --t-seg-on-solid: #6464e8; --t-bg: #232323; --t-bg-solid: #232323; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #2c2c2c; --t-card-border: #3d3d3d; --t-card-shadow: none; --t-text: #e6e6e6; --t-muted: #9a9a9a; --t-line: #3a3a3a; --t-icon: #e2e2e2; --t-hover: #3a3a3a; --t-input: #1b1b1b; --t-seg-bg: #2c2c2c; --t-seg-border: #3d3d3d; --t-seg-on: #6464e8; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #6464e8; --t-accent-grad: linear-gradient(90deg, #6464e8, #6464e8); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(100,100,232,.18); --t-track: #3d3d3d; --t-thumb: #ffffff; --t-fill: #6464e8; --t-fill-speech: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-music: linear-gradient(90deg, #6464e8, #6464e8); --t-fill-bg: linear-gradient(90deg, #6464e8, #6464e8); --t-label-speech: #e6e6e6; --t-label-music: #e6e6e6; --t-label-bg: #e6e6e6; --t-ok: #3ecf8e; --t-danger: #ff8a80; --t-radius: 6px; }
+[data-theme="cobalt"] { --t-card-solid: #111733; --t-seg-on-solid: #1a2cff; --t-bg: radial-gradient(120% 80% at 100% 0%, #0b1150 0%, #070a24 45%, #05061a 100%); --t-bg-solid: #070a24; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #0f1534; --t-card-border: #1c2560; --t-card-shadow: none; --t-text: #eef0ff; --t-muted: #9097c4; --t-line: #1f2858; --t-icon: #e6e9ff; --t-hover: #18205a; --t-input: #0a0f2b; --t-seg-bg: #0c1230; --t-seg-border: #1c2560; --t-seg-on: linear-gradient(135deg, #0a17b8, #1a2cff); --t-seg-on-text: #ffffff; --t-seg-on-shadow: 0 3px 10px rgba(26, 44, 255, .35); --t-accent: #4a62ff; --t-accent-grad: linear-gradient(120deg, #010c71 0%, #0a1ad0 55%, #0000ff 100%); --t-accent-text: #ffffff; --t-accent-shadow: 0 6px 18px rgba(0, 0, 255, .38); --t-accent-soft: rgba(34, 56, 255, .2); --t-track: #1c2560; --t-thumb: #ffffff; --t-fill: #3b55ff; --t-fill-speech: linear-gradient(90deg, #6f86ff, #0000ff); --t-fill-music: linear-gradient(90deg, #8fa2ff, #8fa2ff); --t-fill-bg: linear-gradient(90deg, #5d74ff, #5d74ff); --t-label-speech: #9fb0ff; --t-label-music: #b9c4ff; --t-label-bg: #8fa2ff; --t-ok: #3ee0a0; --t-danger: #ff6b7d; --t-radius: 12px; }
+[data-theme="premiere"] { --t-card-solid: #232323; --t-seg-on-solid: #3e3e3e; --t-bg: #1d1d1d; --t-bg-solid: #1d1d1d; --t-panel-bg: transparent; --t-panel-border: transparent; --t-panel-shadow: none; --t-panel-blur: none; --t-panel-pad: 0px; --t-card: #232323; --t-card-border: transparent; --t-card-shadow: none; --t-text: #d6d6d6; --t-muted: #8f8f8f; --t-line: #2b2b2b; --t-icon: #c8c8c8; --t-hover: #2d2d2d; --t-input: #0e0e0e; --t-seg-bg: #232323; --t-seg-border: transparent; --t-seg-on: #3e3e3e; --t-seg-on-text: #ffffff; --t-seg-on-shadow: none; --t-accent: #1473e6; --t-accent-grad: linear-gradient(90deg, #1473e6, #1473e6); --t-accent-text: #ffffff; --t-accent-shadow: none; --t-accent-soft: rgba(20, 115, 230, .2); --t-track: #4b4b4b; --t-thumb: #d6d6d6; --t-fill: #4b9cf5; --t-fill-speech: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-music: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-fill-bg: linear-gradient(90deg, #4b9cf5, #4b9cf5); --t-label-speech: #d6d6d6; --t-label-music: #d6d6d6; --t-label-bg: #d6d6d6; --t-ok: #2d9d78; --t-danger: #e34850; --t-radius: 4px; }
+:where(html.sbdark) ::-webkit-scrollbar { width: 10px; height: 10px; }
+:where(html.sbdark) ::-webkit-scrollbar-track { background: transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb { background: padding-box rgba(150, 160, 190, 0.32); border-radius: 6px; border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-thumb:hover { background: padding-box rgba(150, 160, 190, 0.55); border: 2px solid transparent; }
+:where(html.sbdark) ::-webkit-scrollbar-corner { background: transparent; }
+html { min-height: 100%; background: var(--t-bg); }
+body { margin: 0px; padding: 10px; font: 12px -apple-system, "SF Pro Text", "Segoe UI", sans-serif; color: var(--t-text); user-select: none; }
+.hidden { display: none !important; }
+.pv { border-radius: 16px; padding: var(--t-panel-pad); background: var(--t-panel-bg); border: 1px solid var(--t-panel-border); box-shadow: var(--t-panel-shadow); backdrop-filter: var(--t-panel-blur); }
+.card { background: var(--t-card); border: 1px solid var(--t-card-border); border-radius: var(--t-radius); box-shadow: var(--t-card-shadow); }
+.hd { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.hd .tt { flex: 1 1 0%; min-width: 0px; display: flex; align-items: center; gap: 7px; }
+.hd .t { font-weight: 600; font-size: 13.5px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; background: var(--t-danger); flex: 0 0 auto; }
+.dot.ok { background: var(--t-ok); box-shadow: 0 0 6px var(--t-ok); }
+#statusTxt { display: none; }
+.ic { width: 24px; height: 24px; border-radius: 7px; display: flex; align-items: center; justify-content: center; flex: 0 0 auto; cursor: pointer; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); color: var(--t-muted); }
+.ic:hover { color: var(--t-text); }
+.ic svg { width: 13px; height: 13px; }
+.row { display: flex; gap: 6px; margin-bottom: 9px; }
+.seg { flex: 1 1 0%; display: flex; padding: 2px; border-radius: 8px; background: var(--t-seg-bg); border: 1px solid var(--t-seg-border); }
+.seg.small { flex: 0.8 1 0%; }
+.seg div { flex: 1 1 0%; text-align: center; padding: 5px 0px; border-radius: 6px; color: var(--t-muted); font-size: 11px; font-weight: 500; cursor: pointer; transition: background 0.2s, color 0.2s; }
+.seg div:hover { color: var(--t-text); }
+.seg div.on { background: var(--t-seg-on); color: var(--t-seg-on-text); box-shadow: var(--t-seg-on-shadow); }
+[data-theme="navy"] .seg, [data-theme="navy"] .seg div, [data-theme="lime"] .seg, [data-theme="lime"] .seg div { border-radius: 999px; }
+.mix { padding: 5px 11px; margin-bottom: 8px; }
+.sl { display: flex; align-items: center; gap: 9px; padding: 6px 0px; }
+.sl .name { width: 68px; flex: 0 0 auto; font-size: 11px; font-weight: 500; }
+.sl .val { width: 30px; flex: 0 0 auto; text-align: right; color: var(--t-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.s-speech .name { color: var(--t-label-speech); }
+.s-music .name { color: var(--t-label-music); }
+.s-bg .name { color: var(--t-label-bg); }
+input[type="range"] { appearance: none; flex: 1 1 0%; min-width: 0px; height: 4px; margin: 0px; border-radius: 2px; outline: none; cursor: pointer; background: var(--fill) 0 0 / var(--v, 50%) 100% no-repeat, var(--t-track); }
+.s-speech input { --fill: var(--t-fill-speech); }
+.s-music input { --fill: var(--t-fill-music); }
+.s-bg input { --fill: var(--t-fill-bg); }
+input[type="range"]::-webkit-slider-thumb { appearance: none; width: 14px; height: 14px; border-radius: 50%; background: var(--t-thumb); box-shadow: rgba(0, 0, 0, 0.5) 0px 1px 4px; }
+.clip { display: flex; align-items: center; gap: 5px; padding: 2px 3px 9px; font-size: 11px; color: var(--t-muted); min-width: 0px; }
+.clip .n { flex: 1 1 0%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.go { position: relative; overflow: hidden; height: 38px; border-radius: 10px; border: 0px; width: 100%; padding: 0px 13px; display: flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; font-style: inherit; font-variant: inherit; font-stretch: inherit; line-height: inherit; font-family: inherit; font-optical-sizing: inherit; font-size-adjust: inherit; font-kerning: inherit; font-feature-settings: inherit; font-variation-settings: inherit; font-language-override: inherit; font-weight: 600; font-size: 12.5px; color: var(--t-accent-text); background: var(--t-accent-grad); box-shadow: var(--t-accent-shadow); }
+[data-theme="navy"] .go, [data-theme="lime"] .go { border-radius: 999px; }
+[data-theme="lime"] .go { font-weight: 700; }
+.go:hover { filter: brightness(1.06); }
+.go svg { width: 14px; height: 14px; position: relative; }
+.go .fill { position: absolute; left: 0px; top: 0px; bottom: 0px; width: 0px; border-radius: inherit; transition: width 0.5s, background-color 0.5s; }
+.go .lab, .go .pct, .go .time { position: relative; }
+.go .pct, .go .time { display: none; font-variant-numeric: tabular-nums; }
+.go.run { background: var(--t-seg-bg); box-shadow: inset 0 0 0 1px var(--t-line); justify-content: space-between; color: rgb(255, 255, 255); font-weight: 600; cursor: default; filter: none; }
+.go.run .lab, .go.run svg { display: none; }
+.go.run .pct, .go.run .time { display: inline; text-shadow: rgba(0, 0, 0, 0.45) 0px 1px 2px; }
+.sub { color: var(--t-muted); font-size: 10.5px; margin-top: 6px; text-align: center; min-height: 13px; }
+.sub.err { color: var(--t-danger); line-height: 1.4; }
+.sub.ok { color: var(--t-ok); }
+.ca-pro{display:inline-block;font:700 9px/1 "Segoe UI",-apple-system,sans-serif;letter-spacing:.4px;color:#241a00;background:#f7c765;border-radius:3px;padding:2px 4px;margin-left:6px;vertical-align:middle;flex:none}
+html.in-bar .hd > .t, html.in-bar .hd > .dot, html.in-bar .hd .tt > .t { display: none !important; } html.in-bar .hd { margin-bottom: 6px !important; min-height: 0; }
+</style><link rel="stylesheet" href="demo.css"></head>
+<body class="" data-tool="voice" data-state="main">
+ <div class="pv">
+  <div class="hd">
+    <div class="tt"><span class="dot ok" id="dot" title="Connected to Creative Assistant"></span><span class="t">Voice Enhancer</span><span id="statusTxt">Connected</span></div>
+    <div class="ic" id="signin" title="Adobe Podcast sign in (opens in Creative Assistant)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"></circle><path d="M4 21a8 8 0 0 1 16 0"></path></svg>
+    </div>
+  </div>
+  <div class="row">
+    <div class="seg" id="scope" title="Which audio to enhance">
+      <div data-v="selected" class="on">Selected</div>
+      <div data-v="timeline">Timeline</div>
+    </div>
+    <div class="seg small" id="format" title="File type of the enhanced voice">
+      <div data-v="wav" class="on">WAV</div>
+      <div data-v="mp3">MP3</div>
+    </div>
+  </div>
+  <div class="mix card">
+    <div class="sl s-speech"><span class="name">Speech</span><input type="range" min="0" max="100" step="1" id="speech" style="--v: 50%;" value="50"><span class="val" id="vSpeech">50%</span></div>
+    <div class="sl s-music"><span class="name">Music</span><input type="range" min="0" max="100" step="1" id="music" style="--v: 10%;" value="10"><span class="val" id="vMusic">10%</span></div>
+    <div class="sl s-bg"><span class="name">Background</span><input type="range" min="0" max="100" step="1" id="background" style="--v: 10%;" value="10"><span class="val" id="vBackground">10%</span></div>
+  </div>
+  <div class="clip" id="clipBox">
+    <span id="clipCount">No clip</span><span class="n" id="clipNames"></span><span id="clipTracks"></span>
+  </div>
+  <button class="go" id="go" title="All the clips become one audio file, enhanced once, and placed on a free track below. The originals are disabled (switch them back on any time).">
+    <div class="fill" id="fill"></div>
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l1.8 5.4L19 9l-5.2 1.6L12 16l-1.8-5.4L5 9l5.2-1.6zM19 14l.9 2.6 2.6.9-2.6.9L19 21l-.9-2.6-2.6-.9 2.6-.9z"></path></svg>
+    <span class="lab" id="lab">Enhance</span>
+    <span class="pct" id="pct">0%</span>
+    <span class="time" id="time">0:00</span>
+  </button>
+  <div class="sub" id="sub"></div>
+ </div>
+
+<script src="demo.js"></script></body></html>
