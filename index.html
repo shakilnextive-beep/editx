@@ -165,14 +165,14 @@ h1{font:600 clamp(25px,3vw,42px)/1.18 Sora,"Anek Bangla",sans-serif;letter-spaci
   <h2 data-en="&lt;span&gt;1.&lt;/span&gt;Install Creative Assistant"><span>১.</span>Creative Assistant install করুন</h2>
   <p data-en="Creative Assistant is a small app. It installs EditX and keeps it updated. &lt;strong&gt;Close Premiere Pro before you start.&lt;/strong&gt;">Creative Assistant একটা ছোট app। এটা দিয়েই EditX বসে এবং update হয়। <strong>শুরুর আগে Premiere Pro বন্ধ রাখুন।</strong></p>
   <ol class="o-win">
-   <li data-en="If you downloaded a Zip file, right-click it and choose &lt;b class=&quot;k&quot;&gt;Extract All&lt;/b&gt; first. Don&#x27;t run the installer from inside the Zip.">Zip ফাইল নামালে আগে সেটায় right-click করে <b class="k">Extract All</b> চাপুন। Zip-এর ভেতর থেকে সরাসরি চালাবেন না।</li>
+   <li data-en="Right-click the downloaded Zip and choose &lt;b class=&quot;k&quot;&gt;Extract All&lt;/b&gt;. Inside are the installer and this guide as a PDF. Don&#x27;t run the installer from inside the Zip.">নামানো Zip ফাইলে right-click করে <b class="k">Extract All</b> চাপুন। ভেতরে installer আর এই গাইডের PDF আছে। Zip-এর ভেতর থেকে সরাসরি চালাবেন না।</li>
    <li data-en="Double-click the installer (&lt;b class=&quot;k&quot;&gt;.exe&lt;/b&gt;).">Installer (<b class="k">.exe</b>) ফাইলে double-click করুন।</li>
    <li data-en="If a blue warning appears, click &lt;b class=&quot;k&quot;&gt;More info&lt;/b&gt;, then &lt;b class=&quot;k&quot;&gt;Run anyway&lt;/b&gt;.">নীল সতর্কবার্তা এলে <b class="k">More info</b> চাপুন, তারপর <b class="k">Run anyway</b>।</li>
    <li data-en="Click &lt;b class=&quot;k&quot;&gt;Next&lt;/b&gt;, &lt;b class=&quot;k&quot;&gt;Install&lt;/b&gt; and &lt;b class=&quot;k&quot;&gt;Finish&lt;/b&gt;."><b class="k">Next</b>, <b class="k">Install</b>, <b class="k">Finish</b> চাপুন।</li>
    <li data-en="Open &lt;strong&gt;Creative Assistant&lt;/strong&gt; from the Desktop.">Desktop থেকে <strong>Creative Assistant</strong> খুলুন।</li>
   </ol>
   <ol class="o-mac">
-   <li data-en="If you downloaded a Zip file, double-click it to open it first.">Zip ফাইল নামালে আগে double-click করে খুলুন।</li>
+   <li data-en="Double-click the downloaded Zip to open it. Inside are the installer and this guide as a PDF.">নামানো Zip ফাইলে double-click করে খুলুন। ভেতরে installer আর এই গাইডের PDF আছে।</li>
    <li data-en="Double-click the installer (&lt;b class=&quot;k&quot;&gt;.dmg&lt;/b&gt;).">Installer (<b class="k">.dmg</b>) ফাইলে double-click করুন।</li>
    <li data-en="Drag the &lt;strong&gt;Creative Assistant&lt;/strong&gt; icon onto the &lt;b class=&quot;k&quot;&gt;Applications&lt;/b&gt; folder."><strong>Creative Assistant</strong> icon টেনে <b class="k">Applications</b> folder-এ ছাড়ুন।</li>
    <li data-en="Open the app from Applications. If a warning appears, click &lt;b class=&quot;k&quot;&gt;Done&lt;/b&gt;.">Applications থেকে app-টা খুলুন। সতর্কবার্তা এলে <b class="k">Done</b> চাপুন।</li>
@@ -277,7 +277,7 @@ h1{font:600 clamp(25px,3vw,42px)/1.18 Sora,"Anek Bangla",sans-serif;letter-spaci
   document.body.dataset.os=os;
   document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===os));
   $('dl1').href=link[os]; $('dl1').textContent='Download for '+(os==='mac'?'Mac':'Windows');
-  $('ver').textContent=(ver?'Version '+ver+'. ':'')+'Download it on your computer, not on your phone.';
+  $('ver').textContent=(ver?'Version '+ver+'. ':'')+'You get the installer and the install guide (PDF) in one Zip. Download it on your computer, not on your phone.';
  };
  document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>show(b.dataset.set));
  const q=new URLSearchParams(location.search),pdf=q.get('pdf'); // ?pdf=win | ?pdf=mac = the printed guide
@@ -294,7 +294,7 @@ h1{font:600 clamp(25px,3vw,42px)/1.18 Sora,"Anek Bangla",sans-serif;letter-spaci
  if(pdf)document.querySelector('.pv').textContent=(pdf==='mac'?'Mac':'Windows')+'-এর গাইড';
  if(!pdf)fetch('https://raw.githubusercontent.com/shakilnextive-beep/creative-assistant-download/main/update.json').then(r=>r.json()).then(d=>{
   const m=d.manager||{},ok=u=>/^https:\/\/github\.com\/shakilnextive-beep\//.test(u||'');
-  const mac=m.mac||m.macPage; if(ok(m.win))link.win=m.win; if(ok(mac))link.mac=mac; ver=m.version||'';
+  const mac=m.macZip||m.mac||m.macPage,win=m.winZip||m.win; if(ok(win))link.win=win; if(ok(mac))link.mac=mac; ver=m.version||'';
   show(document.body.dataset.os);
  }).catch(()=>{});
 }
