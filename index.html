@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EditX: Premiere Pro plugin</title>
+<meta name="claude:search" content="EditX Premiere Pro plugin: try every tool, download, and an illustrated install guide in Bangla and English for Mac and Windows">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Click every EditX tool to try it, then download for Windows or Mac. Step-by-step install guide in Bangla and English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shakilnextive-beep.github.io/editx/">
+<meta property="og:title" content="EditX: The Most Feature-Packed Premiere Pro Plugin Ever">
+<meta property="og:description" content="Click every tool to try it, then download for Windows or Mac.">
+<meta property="og:image" content="https://shakilnextive-beep.github.io/editx/img/s-full.png">
+<link rel="icon" href="img/editx-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anek+Bangla:wght@400;500;600;700&family=Poppins:wght@600;700&family=Sora:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="plugin.css">
+<style>
+:root{color-scheme:light;--blue:#1a2cff;--deep:#070d4d;--ink:#10143a;--soft:#555b80;--line:#dcdff0;--yel:#ffc629}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:#fff;color:var(--ink);font:400 17px/1.65 "Anek Bangla","Noto Sans Bengali","Kohinoor Bangla","Nirmala UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:var(--blue)}
+p{margin:0 0 12px;max-width:62ch}
+.w{width:min(1120px,100% - 40px);margin-inline:auto}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+b.k{font-weight:600;background:#eceeff;color:#1522c4;border-radius:5px;padding:1px 7px;white-space:nowrap}
+
+.top{background:var(--blue);color:#fff;overflow:hidden}
+.intro{background:var(--deep);color:#fff;padding:44px 0 30px}
+.intro .w{display:flex;justify-content:space-between;align-items:center;gap:16px 48px;flex-wrap:wrap}.intro .w>div:first-child{flex:1 1 420px}
+.intro h2{font-size:clamp(30px,4vw,42px);margin:0 0 8px}.intro p{margin:0;color:#e3e6ff;font-size:18px}.intro .os{background:#1a2577;margin:0}.intro .shot{display:none}
+.pdf .top .w,.pdf .intro .w{width:calc(100% - 96px)}
+.pdf .intro{background:var(--blue);padding:4px 0 30px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.pdf .intro .w{display:grid;grid-template-columns:5fr 6fr}.pdf .intro .shot{display:block;width:80%;justify-self:end;border-radius:12px}.pdf .intro .pv{font-size:15px;margin-top:12px}
+.os{display:inline-flex;background:var(--deep);border-radius:12px;padding:4px;margin:10px 0 16px}
+.os button{font:600 17px/1 inherit;font-family:inherit;color:#fff;background:none;border:0;border-radius:9px;min-height:44px;padding:0 24px;cursor:pointer}
+.os button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.dl{display:flex;width:fit-content;align-items:center;min-height:54px;padding:8px 26px;background:var(--yel);color:#1c1500;font-weight:700;font-size:19px;border-radius:12px;text-decoration:none}
+.dl:hover{background:#ffd45c}
+
+nav{position:sticky;top:0;z-index:5;background:var(--deep)}
+nav .w{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;padding:14px 12px;font-size:16px;font-weight:500;line-height:1.3}
+nav a:hover{color:var(--yel)}
+
+section{padding:52px 0;border-bottom:1px solid var(--line)}
+section .w{display:grid;grid-template-columns:5fr 6fr;gap:20px 48px;align-items:start}
+section .full{grid-column:1/-1}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.25;margin:0 0 14px;font-weight:700}
+h2 span{color:var(--blue);margin-right:.35em}
+h3{font-size:19px;line-height:1.4;margin:22px 0 6px;font-weight:600}
+ol,ul{margin:0 0 14px;padding-left:1.4em}li{margin:0 0 9px;padding-left:2px}
+li::marker{color:var(--blue);font-weight:600}
+.pic{border-radius:12px;border:1px solid #1c2350}
+.pics{display:grid;gap:18px}
+figure{margin:0}figcaption{font-size:15px;color:var(--soft);margin-top:7px}
+.tip{background:#fff4d0;border-radius:10px;padding:12px 16px;margin:14px 0 0;max-width:none}
+.need{background:#f1f3ff}
+.need ul{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;list-style:none;padding:0;margin:0}
+.need strong{display:block;font-size:19px}
+.need li{margin:0}
+
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:6px 0 18px}
+.plans div{border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.plans .pro{background:var(--deep);color:#fff;border-color:var(--deep)}
+.plans b{display:block;font-size:32px;line-height:1.3}
+.plans s{font-size:18px;font-weight:400;opacity:.6;margin-left:8px}
+.plans p{margin:4px 0 0;font-size:16px}
+
+/* drawn system windows */
+.win{border-radius:12px;overflow:hidden;font:15px/1.5 system-ui,"Segoe UI",sans-serif;border:1px solid #c9cde0}
+.ss{background:#0a57a4;color:#fff;padding:22px;border-color:#0a57a4}
+.ss h4,.mac h4{margin:0 0 8px;font-size:20px;font-weight:600}.mac h4{font-size:16px}
+.ss u{display:inline-block;margin:8px 0}
+.btns{display:flex;justify-content:flex-end;gap:10px;margin-top:14px;flex-wrap:wrap}
+.btns i{font-style:normal;border:1px solid currentColor;padding:5px 16px;border-radius:3px}
+.hit{outline:3px solid var(--yel);outline-offset:3px;border-radius:4px}
+.mac{background:#ececf1;color:#222;padding:20px}
+.mac .btns i{border-radius:7px;border-color:#bbb;background:#fff}
+.menu{display:grid;grid-template-columns:1fr 1fr;background:#232323;color:#ddd;border-color:#232323}
+.menu div{padding:10px}.menu div+div{border-left:1px solid #444}
+.menu span{display:block;padding:5px 10px;border-radius:4px}
+.menu .on{background:#1473e6;color:#fff}
+
+details{border-top:1px solid var(--line);grid-column:1/-1}
+details+details{margin-top:-20px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600;font-size:18px;padding:14px 32px 14px 0;list-style:none;position:relative}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:8px;font-size:26px;font-weight:400;color:var(--blue)}
+details[open] summary::after{content:"−"}
+.help{background:var(--blue);color:#fff;border:0}
+.help .w{align-items:center}.help h2{margin-bottom:8px}.help p{margin:0}
+.wa{display:inline-block;font-size:clamp(28px,4vw,42px);font-weight:700;line-height:1.2;color:var(--yel)}
+.help small{font-size:15px}
+[data-os=mac] .o-win,[data-os=win] .o-mac{display:none!important}
+@media(max-width:820px){
+ section .w{grid-template-columns:minmax(0,1fr);gap:24px}
+ section{padding:38px 0}.need ul{grid-template-columns:1fr 1fr}
+ details+details{margin-top:-24px}
+}
+@media(max-width:480px){img[src*='img/s-buy'],img[src*='img/s-install']{height:124px;width:100%;object-fit:cover;object-position:100% 100%}.dl{font-size:17px;padding:8px 18px}.need ul{grid-template-columns:1fr;gap:14px}.plans{gap:10px}.plans div{padding:12px}.plans b{font-size:27px}.plans s{display:block;margin:0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.pdf .os,.pdf .dl,.pdf nav,.pdf summary::after{display:none}
+.pdf .top,.pdf .help,.pdf .need,.pdf .plans .pro{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdf *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.pdf section{padding:38px 0;border:0}.pdf section>.w,.pdf details,.pdf figure{break-inside:avoid}
+.pdf .w{width:calc(100% - 96px)}.pdf section{padding:26px 0}
+.pdf .need{padding:22px 0}.pdf #s3,.pdf #s5{break-before:page;padding-top:44px}
+.pdf #s2 .pic{max-width:300px!important}.pdf #s3 .pic[src*=pay]{max-width:330px!important}.pdf #s4 .pic[src*=active]{max-width:330px!important}
+.pdf details p{max-width:none}
+@page{margin:0}
+/* top: moving previews, big logo, download, click-to-try plugin, prices */
+.bar{display:flex;align-items:center}.top i{font-style:normal}.pb{display:none}
+.top{background:#05071d}.top i{color:#6d80ff}.film{position:relative;overflow:hidden;display:grid;place-items:center;min-height:min(730px,70vh)}
+.lanes{position:absolute;inset:0;display:grid;grid-template-rows:repeat(4,1fr);gap:10px}.lane{display:flex;gap:10px;width:max-content;animation:go var(--s) linear infinite}.lane:nth-child(2){animation-direction:reverse}
+.lane video{height:100%;aspect-ratio:16/9;object-fit:cover;background:#000;display:block;max-height:26vh}@keyframes go{to{transform:translateX(calc(-50% - 5px))}}
+.film::after{content:"";position:absolute;inset:0;background:radial-gradient(56% 74% at 50% 50%,#05071df7 0 52%,#05071d4d 100%),linear-gradient(#0000 80%,#05071d)}
+.mid{position:relative;z-index:1;text-align:center;padding:24px 20px 20px}.bar{justify-content:center;font:700 clamp(60px,min(9.6vw,15vh),148px)/1 Sora,sans-serif;letter-spacing:-.045em;padding:0 0 .2em;gap:.18em}.bar img{width:.98em;height:.98em}
+h1{font:600 clamp(25px,3vw,42px)/1.18 Sora,"Anek Bangla",sans-serif;letter-spacing:-.025em;max-width:21ch;text-wrap:balance;margin:0 auto 22px}
+.get{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap}.os{margin:0;background:#1b2370}.note{margin:16px auto 0;font-size:15px;color:#d5d9f5}
+.top .w{width:min(1200px,100% - 40px)}.try{text-align:center;font-size:clamp(28px,3.6vw,42px);margin:10px 0 20px}
+.price{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:52px 0 60px}.price>div{background:#0f1541;border-radius:16px;padding:26px 30px;display:grid;grid-template-columns:1fr auto;gap:2px 20px;align-items:center}.price strong{font-size:23px}.price p{grid-row:2;margin:0;color:#c9cef0}.price b{grid-row:1/3;grid-column:2;font:700 46px/1 Sora,"Anek Bangla",sans-serif;text-align:right}.price s{display:block;font-size:18px;font-weight:400;opacity:.7;margin-top:8px}.price .pro{background:#1a2cff}.price .pro p{color:#eef0ff}
+.top .panel{height:700px}.price{--x:0}@media(max-width:1020px){.top .panel{height:auto}}@media(max-width:820px){.price{grid-template-columns:1fr;padding-top:34px}.price>div{padding:20px}.price b{font-size:36px}}
+@media(max-width:560px){.film{min-height:min(600px,71vh)}.try{margin-top:4px}.lane video{max-height:210px}}@media(prefers-reduced-motion:reduce){.lane{animation:none}}
+.pdf .film,.pdf .top>.w:not(.pb){display:none}.pdf .top{background:var(--blue)}.pdf .pb{display:block}.pdf .bar{justify-content:start;font:600 19px/1 "Anek Bangla",sans-serif;letter-spacing:0;gap:10px;padding:18px 0}.pdf .bar img{width:36px;height:36px}.pdf .top i{color:var(--deep)}
+/* guide language: small, in the corner */
+.intro{position:relative}.intro .w{padding-top:14px}.lg2{position:absolute;top:12px;right:16px;display:flex}
+.lg2 button{font:500 14px/1 inherit;font-family:inherit;color:#b9c0f2;background:none;border:0;padding:8px 10px;min-height:32px;cursor:pointer}.lg2 button+button{box-shadow:inset 1px 0 #3a479f}
+.lg2 button:hover{color:#fff}.lg2 button[aria-pressed=true]{color:#fff;font-weight:700;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.pdf .lg2{display:none}.pdf .intro .w{padding-top:0}
+</style>
+</head>
+<body data-os="win">
+<header class="top"><div class="w pb"><div class="bar"><img src="img/editx-logo.svg" alt=""><span>Edit<i>X</i></span></div></div><div class="film"><div class="lanes" aria-hidden="true"><div class="lane" style="--s:70s"><video src="demo/text/t01.webm" poster="demo/text/t01.png" muted loop playsinline preload="none"></video><video src="demo/tr/blur-strong.webm" poster="demo/tr/blur-strong.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t02.webm" poster="demo/text/t02.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutcard-up.webm" poster="demo/tr/cutcard-up.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t03.webm" poster="demo/text/t03.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutin-pop.webm" poster="demo/tr/cutin-pop.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t04.webm" poster="demo/text/t04.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutslide-left.webm" poster="demo/tr/cutslide-left.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t01.webm" poster="demo/text/t01.png" muted loop playsinline preload="none"></video><video src="demo/tr/blur-strong.webm" poster="demo/tr/blur-strong.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t02.webm" poster="demo/text/t02.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutcard-up.webm" poster="demo/tr/cutcard-up.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t03.webm" poster="demo/text/t03.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutin-pop.webm" poster="demo/tr/cutin-pop.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t04.webm" poster="demo/text/t04.png" muted loop playsinline preload="none"></video><video src="demo/tr/cutslide-left.webm" poster="demo/tr/cutslide-left.jpg" muted loop playsinline preload="none"></video></div><div class="lane" style="--s:90s"><video src="demo/text/t05.webm" poster="demo/text/t05.png" muted loop playsinline preload="none"></video><video src="demo/tr/flash-white.webm" poster="demo/tr/flash-white.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t06.webm" poster="demo/text/t06.png" muted loop playsinline preload="none"></video><video src="demo/tr/glitch-digital.webm" poster="demo/tr/glitch-digital.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t07.webm" poster="demo/text/t07.png" muted loop playsinline preload="none"></video><video src="demo/tr/inside-center.webm" poster="demo/tr/inside-center.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t08.webm" poster="demo/text/t08.png" muted loop playsinline preload="none"></video><video src="demo/tr/kpanels-four.webm" poster="demo/tr/kpanels-four.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t05.webm" poster="demo/text/t05.png" muted loop playsinline preload="none"></video><video src="demo/tr/flash-white.webm" poster="demo/tr/flash-white.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t06.webm" poster="demo/text/t06.png" muted loop playsinline preload="none"></video><video src="demo/tr/glitch-digital.webm" poster="demo/tr/glitch-digital.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t07.webm" poster="demo/text/t07.png" muted loop playsinline preload="none"></video><video src="demo/tr/inside-center.webm" poster="demo/tr/inside-center.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t08.webm" poster="demo/text/t08.png" muted loop playsinline preload="none"></video><video src="demo/tr/kpanels-four.webm" poster="demo/tr/kpanels-four.jpg" muted loop playsinline preload="none"></video></div><div class="lane" style="--s:78s"><video src="demo/text/t09.webm" poster="demo/text/t09.png" muted loop playsinline preload="none"></video><video src="demo/tr/leak-blue.webm" poster="demo/tr/leak-blue.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t10.webm" poster="demo/text/t10.png" muted loop playsinline preload="none"></video><video src="demo/tr/leak-warm.webm" poster="demo/tr/leak-warm.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t11.webm" poster="demo/text/t11.png" muted loop playsinline preload="none"></video><video src="demo/tr/pecho-ghost.webm" poster="demo/tr/pecho-ghost.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t12.webm" poster="demo/text/t12.png" muted loop playsinline preload="none"></video><video src="demo/tr/shake-strong.webm" poster="demo/tr/shake-strong.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t09.webm" poster="demo/text/t09.png" muted loop playsinline preload="none"></video><video src="demo/tr/leak-blue.webm" poster="demo/tr/leak-blue.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t10.webm" poster="demo/text/t10.png" muted loop playsinline preload="none"></video><video src="demo/tr/leak-warm.webm" poster="demo/tr/leak-warm.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t11.webm" poster="demo/text/t11.png" muted loop playsinline preload="none"></video><video src="demo/tr/pecho-ghost.webm" poster="demo/tr/pecho-ghost.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t12.webm" poster="demo/text/t12.png" muted loop playsinline preload="none"></video><video src="demo/tr/shake-strong.webm" poster="demo/tr/shake-strong.jpg" muted loop playsinline preload="none"></video></div><div class="lane" style="--s:96s"><video src="demo/text/t13.webm" poster="demo/text/t13.png" muted loop playsinline preload="none"></video><video src="demo/tr/shape-bars.webm" poster="demo/tr/shape-bars.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t14.webm" poster="demo/text/t14.png" muted loop playsinline preload="none"></video><video src="demo/tr/shape-circle.webm" poster="demo/tr/shape-circle.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t15.webm" poster="demo/text/t15.png" muted loop playsinline preload="none"></video><video src="demo/tr/slide-left.webm" poster="demo/tr/slide-left.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/spin-cw.webm" poster="demo/tr/spin-cw.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/whip-left.webm" poster="demo/tr/whip-left.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/zoomin-center.webm" poster="demo/tr/zoomin-center.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t13.webm" poster="demo/text/t13.png" muted loop playsinline preload="none"></video><video src="demo/tr/shape-bars.webm" poster="demo/tr/shape-bars.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t14.webm" poster="demo/text/t14.png" muted loop playsinline preload="none"></video><video src="demo/tr/shape-circle.webm" poster="demo/tr/shape-circle.jpg" muted loop playsinline preload="none"></video><video src="demo/text/t15.webm" poster="demo/text/t15.png" muted loop playsinline preload="none"></video><video src="demo/tr/slide-left.webm" poster="demo/tr/slide-left.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/spin-cw.webm" poster="demo/tr/spin-cw.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/whip-left.webm" poster="demo/tr/whip-left.jpg" muted loop playsinline preload="none"></video><video src="demo/tr/zoomin-center.webm" poster="demo/tr/zoomin-center.jpg" muted loop playsinline preload="none"></video></div></div>
+ <div class="mid"><div class="bar"><img src="img/editx-logo.svg" alt=""><span>Edit<i>X</i></span></div><h1>The Most Feature-Packed Premiere Pro Plugin Ever</h1><div class="get"><div class="os" role="group" aria-label="Choose your computer"><button data-set="win">Windows</button><button data-set="mac">Mac</button></div><a class="dl" id="dl1" href="https://github.com/shakilnextive-beep/creative-assistant-download/releases/latest">Download</a></div><p class="note" id="ver">Download it on your computer, not on your phone.</p></div></div>
+ <div class="w"><h2 class="try">Try it yourself</h2><div class="plug">
+   <div class="hold"><div class="dev"><div class="panel">
+     <div class="side" role="navigation" aria-label="EditX tools"><div class="logo"><img src="img/editx-logo.svg" alt="">Edit<i style="margin-left:-9px">X</i></div>
+<button data-tool="home"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#3d5afe"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M3.5 11.2L12 4.5l8.5 6.7v8.3a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5z" fill="#fff"></path><rect x="10" y="14.5" width="4" height="6" rx=".8" fill="#3d5afe"></rect></g></svg><span>Home</span></button>
+<button data-tool="smart"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ef4444"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><circle cx="6" cy="6" r="3.3" fill="#fff"></circle><circle cx="6" cy="18" r="3.3" fill="#fff"></circle><circle cx="6" cy="6" r="1.3" fill="#ef4444"></circle><circle cx="6" cy="18" r="1.3" fill="#ef4444"></circle><path d="M8.2 7.6L19 17M8.2 16.4L13 12.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M17.5 2.8l.9 2 2 .9-2 .9-.9 2-.9-2-2-.9 2-.9z" fill="#fff"></path></g></svg><span>Smart Editor</span><em>PRO</em></button>
+<h3>Text &amp; Captions</h3>
+<button data-tool="text"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#8b5cf6"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><rect x="3" y="3.5" width="18" height="17" rx="4" fill="#fff"></rect><path d="M8 8.5h8M12 8.5v8" fill="none" stroke="#8b5cf6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Text Presets</span></button>
+<button data-tool="captions"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#8b5cf6"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><rect x="2.5" y="4.5" width="19" height="15" rx="3" fill="#fff"></rect><path d="M6.5 12.5h4M13 12.5h4.5M6.5 15.5h7M15.5 15.5h2" fill="none" stroke="#8b5cf6" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Auto Captions</span></button>
+<h3>Transitions</h3>
+<button data-tool="transitions"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#ec4899"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><rect x="2.5" y="5.5" width="9" height="13" rx="2" fill="#ffffff99"></rect><rect x="12.5" y="5.5" width="9" height="13" rx="2" fill="#fff"></rect><path d="M8.5 12h6M13 10l2 2-2 2" fill="none" stroke="#ec4899" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Transitions</span></button>
+<h3>Voice &amp; Music</h3>
+<button data-tool="voice"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f59e0b"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><rect x="8.5" y="2.5" width="7" height="12" rx="3.5" fill="#fff"></rect><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M19.5 2.8l.8 1.9 1.9.8-1.9.8-.8 1.9-.8-1.9-1.9-.8 1.9-.8z" fill="#fff"></path></g></svg><span>Voice Enhancer</span></button>
+<button data-tool="sound"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f59e0b"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M8.2 17.5V6.6a1 1 0 0 1 .8-1l10-2a1 1 0 0 1 1.2 1v11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M9 6.6l10.2-2v3.2L9 9.8z" fill="#fff"></path><circle cx="6.6" cy="17.5" r="2.8" fill="#fff"></circle><circle cx="17.4" cy="15.5" r="2.8" fill="#fff"></circle></g></svg><span>Music &amp; SFX</span></button>
+<button data-tool="silence"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#f59e0b"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><circle cx="6" cy="6" r="3.3" fill="#fff"></circle><circle cx="6" cy="18" r="3.3" fill="#fff"></circle><circle cx="6" cy="6" r="1.3" fill="#f59e0b"></circle><circle cx="6" cy="18" r="1.3" fill="#f59e0b"></circle><path d="M8.2 7.6L19 17M8.2 16.4L19 7" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Silence Cut</span></button>
+<h3>Graph &amp; Motion Track</h3>
+<button data-tool="graph"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#14b8a6"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M4 19C9 19 9 5 20 5" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"></path><path d="M4 19l5-1M20 5l-5 1" fill="none" stroke="#fff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="4" cy="19" r="2.4" fill="#fff"></circle><circle cx="20" cy="5" r="2.4" fill="#fff"></circle><circle cx="9" cy="18" r="1.4" fill="#fff"></circle><circle cx="15" cy="6" r="1.4" fill="#fff"></circle></g></svg><span>Graph</span></button>
+<button data-tool="track"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#14b8a6"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><circle cx="12" cy="12" r="4.3" fill="#fff"></circle></g></svg><span>Motion Tracker</span></button>
+<button data-tool="animations"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#14b8a6"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M10.5 5.5h9a1 1 0 0 1 1 1v1.2a1 1 0 0 1-1 1h-3.1v9.3a1.2 1.2 0 0 1-1.2 1.2h-.4a1.2 1.2 0 0 1-1.2-1.2V8.7h-3.1a1 1 0 0 1-1-1V6.5a1 1 0 0 1 1-1z" fill="#fff"></path><path d="M3.5 9.5h4M2.5 13h5M4 16.5h3.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Animations</span></button>
+<h3>Color &amp; Effects</h3>
+<button data-tool="color"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#22c55e"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><circle cx="9" cy="9.5" r="5.4" fill="#fff" fill-opacity=".55"></circle><circle cx="15" cy="9.5" r="5.4" fill="#fff" fill-opacity=".55"></circle><circle cx="12" cy="14.5" r="5.4" fill="#fff" fill-opacity=".55"></circle></g></svg><span>Color Presets</span><em>PRO</em></button>
+<button data-tool="fx"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#22c55e"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><path d="M4 20l9-9" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path><path d="M14 3l1.3 3.2 3.2 1.3-3.2 1.3L14 12l-1.3-3.2-3.2-1.3 3.2-1.3z" fill="#fff"></path><path d="M19.2 11.5l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" fill="#fff"></path></g></svg><span>Visual Effects</span></button>
+<h3>Library</h3>
+<button data-tool="library"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#0ea5e9"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><rect x="2.5" y="4.5" width="19" height="15" rx="2.8" fill="#fff"></rect><path d="M13.2 4.5v7.3l2.55-1.8 2.55 1.8V4.5z" fill="#0ea5e9"></path><path d="M6.5 15.5h5" fill="none" stroke="#0ea5e9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>Sequence Library</span></button>
+<button data-tool="download"><svg aria-hidden="true" class="ti" viewBox="0 0 24 24"><rect width="24" height="24" rx="6" fill="#6366f1"></rect><rect x=".5" y=".5" width="23" height="23" rx="5.5" fill="none" stroke="#fff" stroke-opacity=".22"></rect><g transform="translate(1.8 1.8) scale(.85)"><circle cx="11" cy="11" r="8.2" fill="none" stroke="#fff" stroke-width="2"></circle><path d="M3 11h16M11 2.8c-2.6 2.3-3.6 5-3.6 8.2s1 5.9 3.6 8.2c2.6-2.3 3.6-5 3.6-8.2s-1-5.9-3.6-8.2" fill="none" stroke="#fff" stroke-width="1.6"></path><circle cx="18" cy="18" r="5" fill="#fff"></circle><path d="M18 15.3v4.6M16 18l2 2 2-2" fill="none" stroke="#6366f1" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path></g></svg><span>EditX Downloader</span></button>
+     </div>
+     <div class="main"><div class="about"><b id="xName">Home</b><span id="xAbout"></span></div><div class="view" id="xView"></div></div>
+    </div>
+   </div></div>
+   <p class="hint">Click any tool to try it.</p>
+  </div>
+ <div class="price"><div><strong>EditX Basic</strong><p>All the everyday tools</p><b>৳599<s>৳999</s></b></div><div class="pro"><strong>EditX Pro</strong><p>Every tool, plus Smart Editor and the Premium parts</p><b>৳899<s>৳1500</s></b></div></div></div></header>
+
+<div class="intro" lang="bn"><div class="w">
+ <div><h2 data-en="How to install EditX">EditX বসানোর সহজ গাইড</h2><p data-en="Every step from download to opening it in Premiere Pro, with pictures. Choose your computer first.">ডাউনলোড থেকে Premiere Pro-তে চালু করা পর্যন্ত সব ধাপ, ছবিসহ। আপনার কম্পিউটার কোনটা, আগে বেছে নিন।</p><p class="pv"></p></div>
+ <div class="lg2" role="group" aria-label="Guide language"><button data-lang="bn" lang="bn">বাংলা</button><button data-lang="en" lang="en">English</button></div>
+ <div class="os" role="group" aria-label="Guide for"><button data-set="win">Windows</button><button data-set="mac">Mac</button></div>
+ <img class="shot" src="img/s-full.png" width="1720" height="1352" loading="lazy" alt="পুরো EditX প্যানেল" data-alt="The whole EditX panel">
+</div></div>
+
+<nav aria-label="Guide steps" lang="bn"><div class="w">
+ <a href="#s1" data-en="1. Install">১. Install</a><a href="#s2" data-en="2. Account">২. অ্যাকাউন্ট</a><a href="#s3" data-en="3. Buy">৩. কেনা</a><a href="#s4" data-en="4. Install EditX">৪. EditX বসানো</a><a href="#s5" data-en="5. Open in Premiere">৫. Premiere-এ খোলা</a><a href="#faq" data-en="Help">সমস্যা হলে</a>
+</div></nav>
+
+<main lang="bn">
+<section class="need"><div class="w"><ul class="full">
+ <li data-en="&lt;strong&gt;Premiere Pro&lt;/strong&gt;2022 or later"><strong>Premiere Pro</strong>2022 বা তার পরের version</li>
+ <li class="o-win"><strong>Windows</strong>64-bit</li>
+ <li class="o-mac" data-en="&lt;strong&gt;macOS&lt;/strong&gt;13 or later"><strong>macOS</strong>13 বা তার পরের version</li>
+ <li data-en="&lt;strong&gt;Internet&lt;/strong&gt;For the download and activation"><strong>ইন্টারনেট</strong>ডাউনলোড ও চালু করার সময়</li>
+ <li data-en="&lt;strong&gt;E-mail&lt;/strong&gt;For your account and your Key"><strong>ইমেইল</strong>অ্যাকাউন্ট খুলতে এবং Key পেতে</li>
+</ul></div></section>
+
+<section id="s1"><div class="w">
+ <div>
+  <h2 data-en="&lt;span&gt;1.&lt;/span&gt;Install Creative Assistant"><span>১.</span>Creative Assistant install করুন</h2>
+  <p data-en="Creative Assistant is a small app. It installs EditX and keeps it updated. &lt;strong&gt;Close Premiere Pro before you start.&lt;/strong&gt;">Creative Assistant একটা ছোট app। এটা দিয়েই EditX বসে এবং update হয়। <strong>শুরুর আগে Premiere Pro বন্ধ রাখুন।</strong></p>
+  <ol class="o-win">
+   <li data-en="If you downloaded a Zip file, right-click it and choose &lt;b class=&quot;k&quot;&gt;Extract All&lt;/b&gt; first. Don&#x27;t run the installer from inside the Zip.">Zip ফাইল নামালে আগে সেটায় right-click করে <b class="k">Extract All</b> চাপুন। Zip-এর ভেতর থেকে সরাসরি চালাবেন না।</li>
+   <li data-en="Double-click the installer (&lt;b class=&quot;k&quot;&gt;.exe&lt;/b&gt;).">Installer (<b class="k">.exe</b>) ফাইলে double-click করুন।</li>
+   <li data-en="If a blue warning appears, click &lt;b class=&quot;k&quot;&gt;More info&lt;/b&gt;, then &lt;b class=&quot;k&quot;&gt;Run anyway&lt;/b&gt;.">নীল সতর্কবার্তা এলে <b class="k">More info</b> চাপুন, তারপর <b class="k">Run anyway</b>।</li>
+   <li data-en="Click &lt;b class=&quot;k&quot;&gt;Next&lt;/b&gt;, &lt;b class=&quot;k&quot;&gt;Install&lt;/b&gt; and &lt;b class=&quot;k&quot;&gt;Finish&lt;/b&gt;."><b class="k">Next</b>, <b class="k">Install</b>, <b class="k">Finish</b> চাপুন।</li>
+   <li data-en="Open &lt;strong&gt;Creative Assistant&lt;/strong&gt; from the Desktop.">Desktop থেকে <strong>Creative Assistant</strong> খুলুন।</li>
+  </ol>
+  <ol class="o-mac">
+   <li data-en="If you downloaded a Zip file, double-click it to open it first.">Zip ফাইল নামালে আগে double-click করে খুলুন।</li>
+   <li data-en="Double-click the installer (&lt;b class=&quot;k&quot;&gt;.dmg&lt;/b&gt;).">Installer (<b class="k">.dmg</b>) ফাইলে double-click করুন।</li>
+   <li data-en="Drag the &lt;strong&gt;Creative Assistant&lt;/strong&gt; icon onto the &lt;b class=&quot;k&quot;&gt;Applications&lt;/b&gt; folder."><strong>Creative Assistant</strong> icon টেনে <b class="k">Applications</b> folder-এ ছাড়ুন।</li>
+   <li data-en="Open the app from Applications. If a warning appears, click &lt;b class=&quot;k&quot;&gt;Done&lt;/b&gt;.">Applications থেকে app-টা খুলুন। সতর্কবার্তা এলে <b class="k">Done</b> চাপুন।</li>
+   <li data-en="Open &lt;b class=&quot;k&quot;&gt;System Settings&lt;/b&gt; and go to &lt;b class=&quot;k&quot;&gt;Privacy &amp;amp; Security&lt;/b&gt;. Scroll down, click &lt;b class=&quot;k&quot;&gt;Open Anyway&lt;/b&gt;, then &lt;b class=&quot;k&quot;&gt;Open&lt;/b&gt;."><b class="k">System Settings</b> খুলে <b class="k">Privacy &amp; Security</b>-তে যান। নিচে নেমে <b class="k">Open Anyway</b> চাপুন, তারপর <b class="k">Open</b>।</li>
+  </ol>
+  <p class="tip" data-en="&lt;strong&gt;Why the warning?&lt;/strong&gt; &lt;span class=&quot;o-win&quot;&gt;The app isn&#x27;t registered with Microsoft,&lt;/span&gt;&lt;span class=&quot;o-mac&quot;&gt;The app isn&#x27;t registered with Apple,&lt;/span&gt; so it appears the first time. Only continue like this with a file downloaded from the link we gave you."><strong>সতর্কবার্তা কেন আসে?</strong> <span class="o-win">App-টা Microsoft-এর কাছে নিবন্ধিত নয়,</span><span class="o-mac">App-টা Apple-এর কাছে নিবন্ধিত নয়,</span> তাই প্রথমবার এটা দেখায়। শুধু আমাদের দেওয়া লিংক থেকে নামানো ফাইলেই এভাবে এগোবেন।</p>
+ </div>
+ <div class="pics">
+  <figure class="o-win"><div class="win ss"><h4>Windows protected your PC</h4>Microsoft Defender SmartScreen prevented an unrecognized app from starting.<br><u class="hit">More info</u><div class="btns"><i class="hit">Run anyway</i><i>Don't run</i></div></div><figcaption data-en="More info first, then Run anyway. (Drawn for illustration)">আগে More info, তারপর Run anyway। (বোঝানোর জন্য আঁকা)</figcaption></figure>
+  <figure class="o-mac"><div class="win mac"><h4>"Creative Assistant" Not Opened</h4>Apple could not verify "Creative Assistant" is free of malware.<div class="btns"><i>Move to Trash</i><i class="hit">Done</i></div></div><figcaption data-en="Click Done, not Move to Trash. (Drawn for illustration)">প্রথমে Done চাপুন, Move to Trash নয়। (বোঝানোর জন্য আঁকা)</figcaption></figure>
+  <figure class="o-mac"><div class="win mac"><h4>Privacy &amp; Security</h4>"Creative Assistant" was blocked to protect your Mac.<div class="btns"><i class="hit">Open Anyway</i></div></div><figcaption data-en="Then Open Anyway in System Settings. (Drawn for illustration)">এরপর System Settings থেকে Open Anyway। (বোঝানোর জন্য আঁকা)</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="s2"><div class="w">
+ <div>
+  <h2 data-en="&lt;span&gt;2.&lt;/span&gt;Create your account"><span>২.</span>অ্যাকাউন্ট খুলুন</h2>
+  <ol>
+   <li data-en="Enter your name, e-mail and a password, then click &lt;b class=&quot;k&quot;&gt;Create account&lt;/b&gt;.">নাম, ইমেইল ও একটা পাসওয়ার্ড দিয়ে <b class="k">Create account</b> চাপুন।</li>
+   <li data-en="The app creates the account and logs you in by itself.">অ্যাকাউন্ট খুলে app নিজে থেকেই login হয়ে যাবে।</li>
+  </ol>
+  <p class="tip" data-en="&lt;strong&gt;Check that your e-mail is correct.&lt;/strong&gt; Your Activation Key, and the reset link if you forget your password, are sent there."><strong>ইমেইলটা ঠিক লিখেছেন কি না দেখে নিন।</strong> Activation Key আর পাসওয়ার্ড ভুলে গেলে নতুন করার লিংক এই ইমেইলেই যাবে।</p>
+  <p style="margin-top:14px" data-en="Change the app&#x27;s language with the &lt;b class=&quot;k&quot;&gt;বাংলা | English&lt;/b&gt; button at the top. The pictures in this guide are in English.">App-এর ভাষা উপরের <b class="k">বাংলা | English</b> বোতাম দিয়ে বদলানো যায়। এই গাইডের ছবিগুলো English-এ।</p>
+ </div>
+ <figure><img class="pic" src="img/s-signup.png" width="820" height="1000" style="max-width:min(100%,440px)" alt="নতুন অ্যাকাউন্টের ফর্ম" data-alt="New account form"><figcaption data-en="The name and e-mail here are samples.">নমুনা নাম ও ইমেইল দেওয়া আছে।</figcaption></figure>
+</div></section>
+
+<section id="s3"><div class="w">
+ <div>
+  <h2 data-en="&lt;span&gt;3.&lt;/span&gt;Buy EditX"><span>৩.</span>EditX কিনুন</h2>
+  <div class="plans">
+   <div data-en="&lt;strong&gt;EditX Basic&lt;/strong&gt;&lt;b&gt;৳599&lt;s&gt;৳999&lt;/s&gt;&lt;/b&gt;&lt;p&gt;All the everyday tools&lt;/p&gt;"><strong>EditX Basic</strong><b>৳৫৯৯<s>৳৯৯৯</s></b><p>রোজকার কাজের সব tool</p></div>
+   <div class="pro" data-en="&lt;strong&gt;EditX Pro&lt;/strong&gt;&lt;b&gt;৳899&lt;s&gt;৳1500&lt;/s&gt;&lt;/b&gt;&lt;p&gt;Every tool, plus Smart Editor and the Premium parts&lt;/p&gt;"><strong>EditX Pro</strong><b>৳৮৯৯<s>৳১৫০০</s></b><p>সব tool, সাথে Smart Editor ও Premium অংশ</p></div>
+  </div>
+  <p data-en="One Key works on &lt;strong&gt;1 computer&lt;/strong&gt;.">একটা Key দিয়ে <strong>১টা কম্পিউটারে</strong> চলে।</p>
+  <ol>
+   <li data-en="Click &lt;b class=&quot;k&quot;&gt;Active for Install&lt;/b&gt; next to EditX.">EditX-এর পাশে <b class="k">Active for Install</b> চাপুন।</li>
+   <li data-en="Choose Basic or Pro. Then choose bKash, Nagad, Rocket or Bank.">Basic বা Pro বাছুন। তারপর bKash, Nagad, Rocket বা Bank বাছুন।</li>
+   <li data-en="&lt;strong&gt;Send Money&lt;/strong&gt; for the exact amount to the number shown in the app. For Bank, send it to the account shown in the app.">App-এ যে নম্বর দেখাবে, সেখানে ঠিক সেই টাকা <strong>Send Money</strong> করুন। Bank হলে app-এ দেখানো account-এ পাঠান।</li>
+   <li data-en="Enter the number you paid from and the &lt;strong&gt;TrxID&lt;/strong&gt;, then click &lt;b class=&quot;k&quot;&gt;Send&lt;/b&gt;.">যে নম্বর থেকে পাঠালেন সেটা আর <strong>TrxID</strong> লিখে <b class="k">Send</b> চাপুন।</li>
+   <li data-en="We check the payment, usually within a few hours. If you keep the window open, EditX &lt;strong&gt;activates by itself&lt;/strong&gt;.">পেমেন্ট মিলিয়ে দেখা হবে, সাধারণত কয়েক ঘণ্টার মধ্যে। জানালাটা খোলা রাখলে EditX <strong>নিজে থেকেই চালু</strong> হয়ে যাবে।</li>
+  </ol>
+  <p class="tip" data-en="&lt;strong&gt;Closed the window?&lt;/strong&gt; No problem. The Activation Key is also sent by e-mail. Click &lt;b class=&quot;k&quot;&gt;Active for Install&lt;/b&gt; and enter the Key."><strong>জানালা বন্ধ করে ফেলেছেন?</strong> সমস্যা নেই। Activation Key ইমেইলেও যাবে। <b class="k">Active for Install</b> চেপে Key-টা বসালেই হবে।</p>
+ </div>
+ <div class="pics">
+  <figure><img class="pic" src="img/s-buy.png" width="1640" height="380" alt="EditX-এর পাশে Active for Install বোতাম" data-alt="Active for Install button next to EditX"><figcaption data-en="Start buying from the orange button.">কমলা বোতাম থেকে কেনা শুরু।</figcaption></figure>
+  <figure><img class="pic" src="img/pay.png" width="840" height="1709" style="max-width:min(100%,380px)" loading="lazy" alt="পেমেন্টের ফর্ম" data-alt="Payment form"><figcaption data-en="The number and TrxID here are samples. The real number is in the app.">নম্বর ও TrxID এখানে নমুনা। আসল নম্বর app-এ দেখবেন।</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="s4"><div class="w">
+ <div>
+  <h2 data-en="&lt;span&gt;4.&lt;/span&gt;Install EditX"><span>৪.</span>EditX বসান</h2>
+  <ol>
+   <li data-en="When you see &lt;strong&gt;EditX is active!&lt;/strong&gt;, click &lt;b class=&quot;k&quot;&gt;OK&lt;/b&gt;."><strong>EditX is active!</strong> দেখালে <b class="k">OK</b> চাপুন।</li>
+   <li data-en="Close Premiere Pro if it is open.">Premiere Pro খোলা থাকলে বন্ধ করুন।</li>
+   <li data-en="Click the blue &lt;b class=&quot;k&quot;&gt;Install&lt;/b&gt; button next to EditX.">EditX-এর পাশে নীল <b class="k">Install</b> চাপুন।</li>
+   <li data-en="When the button says &lt;b class=&quot;k&quot;&gt;Uninstall&lt;/b&gt;, EditX is installed.">বোতামে <b class="k">Uninstall</b> লেখা এলে বুঝবেন EditX বসে গেছে।</li>
+  </ol>
+ </div>
+ <div class="pics">
+  <figure><img class="pic" src="img/active.png" width="840" height="434" style="max-width:min(100%,420px)" loading="lazy" alt="EditX is active লেখা" data-alt="EditX is active message"></figure>
+  <figure><img class="pic" src="img/s-install.png" width="1640" height="380" loading="lazy" alt="Install বোতাম" data-alt="Install button"><figcaption data-en="Before: Install">আগে: Install</figcaption></figure>
+  <figure><img class="pic" src="img/s-installed.png" width="1640" height="380" loading="lazy" alt="Installed লেখা" data-alt="Installed label"><figcaption data-en="After: Uninstall">পরে: Uninstall</figcaption></figure>
+ </div>
+</div></section>
+
+<section id="s5"><div class="w">
+ <div>
+  <h2 data-en="&lt;span&gt;5.&lt;/span&gt;Open it in Premiere Pro"><span>৫.</span>Premiere Pro-তে খুলুন</h2>
+  <ol>
+   <li data-en="Open Premiere Pro and any project.">Premiere Pro খুলে যেকোনো project খুলুন।</li>
+   <li data-en="In the top menu, go to &lt;b class=&quot;k&quot;&gt;Window&lt;/b&gt;, then &lt;b class=&quot;k&quot;&gt;Extensions&lt;/b&gt;, then &lt;b class=&quot;k&quot;&gt;EditX&lt;/b&gt;.">উপরের menu থেকে <b class="k">Window</b>, তারপর <b class="k">Extensions</b>, তারপর <b class="k">EditX</b>।</li>
+   <li data-en="Drag the panel to where you want it.">প্যানেলটা টেনে পছন্দের জায়গায় বসিয়ে নিন।</li>
+  </ol>
+  <p class="tip" data-en="&lt;strong&gt;Keep Creative Assistant running.&lt;/strong&gt; Some tools, such as Auto Captions, Voice Enhancer and Motion Tracker, don&#x27;t work without it."><strong>Creative Assistant চালু রাখুন।</strong> Auto Captions, Voice Enhancer, Motion Tracker-এর মতো কয়েকটা tool এটা ছাড়া কাজ করে না।</p>
+ </div>
+ <figure><div class="win menu"><div><span>Workspaces ›</span><span class="on">Extensions ›</span><span>Effects</span><span>Timelines ›</span></div><div><span class="on hit">EditX</span></div></div><figcaption data-en="Inside the Window menu. (Drawn for illustration)">Window menu-র ভেতরে। (বোঝানোর জন্য আঁকা)</figcaption></figure>
+</div></section>
+
+<section id="faq"><div class="w">
+ <h2 class="full" style="margin:0" data-en="Help">সমস্যা হলে</h2>
+ <details open><summary data-en="EditX isn&#x27;t showing under Extensions">Extensions-এ EditX দেখাচ্ছে না</summary><p data-en="Close Premiere Pro completely and open it again. If it still isn&#x27;t there, check that EditX says Installed in Creative Assistant.">Premiere Pro পুরো বন্ধ করে আবার খুলুন। তাতেও না এলে Creative Assistant-এ দেখুন EditX-এর নিচে Installed লেখা আছে কি না।</p></details>
+ <details><summary data-en="I paid, but it isn&#x27;t active yet">পেমেন্ট করেছি, এখনো চালু হয়নি</summary><p data-en="It usually takes a few hours. Check your Inbox and Spam. If you typed the wrong TrxID or it is taking too long, write to us on &lt;a href=&quot;https://wa.me/8801310365792&quot;&gt;WhatsApp&lt;/a&gt; with your TrxID.">সাধারণত কয়েক ঘণ্টা লাগে। ইমেইলের Inbox ও Spam দেখুন। TrxID ভুল লিখে থাকলে বা বেশি দেরি হলে, TrxID-সহ <a href="https://wa.me/8801310365792">WhatsApp</a>-এ লিখুন।</p></details>
+ <details><summary data-en="Some tools show a lock">কিছু tool-এ তালা দেখাচ্ছে</summary><p data-en="Those tools are part of Pro. Upgrading from Basic to Pro costs ৳300.">ওই tool-গুলো Pro-র। Basic থেকে Pro-তে যেতে ৳৩০০ লাগে।</p></details>
+ <details><summary data-en="I want to use it on a new computer">নতুন কম্পিউটারে চালাতে চাই</summary><p data-en="One Key works on one computer. If you change computers, tell us on &lt;a href=&quot;https://wa.me/8801310365792&quot;&gt;WhatsApp&lt;/a&gt;.">একটা Key একটা কম্পিউটারেই চলে। কম্পিউটার বদলালে <a href="https://wa.me/8801310365792">WhatsApp</a>-এ জানান।</p></details>
+ <details><summary data-en="Auto Captions or Smart Editor asks for a Gemini key">Auto Captions বা Smart Editor একটা Gemini key চাইছে</summary><p data-en="This is a free key from Google that you create yourself. Open &lt;a href=&quot;https://aistudio.google.com/apikey&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;&gt;aistudio.google.com/apikey&lt;/a&gt;, log in with your Google account, click &lt;b class=&quot;k&quot;&gt;Create API key&lt;/b&gt;, copy it and paste it into EditX. Don&#x27;t share the key with anyone.">এটা Google-এর ফ্রি key, নিজেরটা নিজে বানাতে হয়। <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a> খুলে Google account দিয়ে login করুন, <b class="k">Create API key</b> চাপুন, copy করে EditX-এর ঘরে বসান। Key-টা কাউকে দেবেন না।</p></details>
+ <details><summary data-en="How do I update?">Update কীভাবে করবো?</summary><p data-en="When there is an update, Creative Assistant shows an &lt;b class=&quot;k&quot;&gt;Update&lt;/b&gt; button. Close Premiere Pro, then click it.">নতুন update এলে Creative Assistant-এ <b class="k">Update</b> বোতাম আসে। Premiere Pro বন্ধ করে সেটা চাপুন।</p></details>
+</div></section>
+
+<section class="help"><div class="w">
+ <div><h2 data-en="Stuck? Message us on WhatsApp">আটকে গেলে WhatsApp করুন</h2><p data-en="Tell us which step you are on and send a screenshot.">কোন ধাপে আটকেছেন লিখুন, সাথে screenshot দিন।</p></div>
+ <div><a class="wa" id="wa" href="https://wa.me/8801310365792" target="_blank" rel="noopener">01310-365792</a></div>
+</div></section>
+</main>
+<script>
+{
+ const page='https://github.com/shakilnextive-beep/creative-assistant-download/releases/latest';
+ const link={win:page,mac:page}; let ver='';
+ const $=s=>document.getElementById(s);
+ const show=os=>{
+  document.body.dataset.os=os;
+  document.querySelectorAll('[data-set]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===os));
+  $('dl1').href=link[os]; $('dl1').textContent='Download for '+(os==='mac'?'Mac':'Windows');
+  $('ver').textContent=(ver?'Version '+ver+'. ':'')+'Download it on your computer, not on your phone.';
+ };
+ document.querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>show(b.dataset.set));
+ const q=new URLSearchParams(location.search),pdf=q.get('pdf'); // ?pdf=win | ?pdf=mac = the printed guide
+ if(!pdf)document.head.append(Object.assign(document.createElement('script'),{src:'plugin.js'}));
+ if(pdf){document.body.classList.add('pdf');document.querySelectorAll('details').forEach(d=>d.open=true);document.querySelectorAll('img').forEach(i=>i.loading='eager');
+  document.querySelector('.intro p').textContent='Install থেকে Premiere Pro-তে চালু করা পর্যন্ত সব ধাপ, ছবিসহ।';}
+ // the guide in Bangla (as written in the page) or English (data-en); the choice is remembered, ?lang=en opens it in English
+ const T=[...document.querySelectorAll('[data-en]')],A=[...document.querySelectorAll('[data-alt]')];T.forEach(e=>e.bn=e.innerHTML);A.forEach(e=>e.bn=e.alt);
+ const lang=l=>{const en=l==='en';T.forEach(e=>e.innerHTML=en?e.dataset.en:e.bn);A.forEach(e=>e.alt=en?e.dataset.alt:e.bn);
+  document.querySelectorAll('.intro,nav,main').forEach(e=>e.lang=en?'en':'bn');document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===(en?'en':'bn')));};
+ let L=q.get('lang');if(!pdf&&!L)try{L=localStorage.getItem('editx-guide-lang');}catch(e){}
+ if(!pdf){document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{const y=b.getBoundingClientRect().top;lang(b.dataset.lang);scrollBy({top:b.getBoundingClientRect().top-y,behavior:'instant'});try{localStorage.setItem('editx-guide-lang',b.dataset.lang);}catch(e){}});lang(L);}
+ show(pdf==='mac'||pdf==='win'?pdf:/Macintosh/.test(navigator.userAgent)&&navigator.maxTouchPoints<2?'mac':'win');
+ if(pdf)document.querySelector('.pv').textContent=(pdf==='mac'?'Mac':'Windows')+'-এর গাইড';
+ if(!pdf)fetch('https://raw.githubusercontent.com/shakilnextive-beep/creative-assistant-download/main/update.json').then(r=>r.json()).then(d=>{
+  const m=d.manager||{},ok=u=>/^https:\/\/github\.com\/shakilnextive-beep\//.test(u||'');
+  const mac=m.mac||m.macPage; if(ok(m.win))link.win=m.win; if(ok(mac))link.mac=mac; ver=m.version||'';
+  show(document.body.dataset.os);
+ }).catch(()=>{});
+}
+</script>
+<script>{ // the moving previews play only while they are on screen
+ const vs=document.querySelectorAll('.lane video');if(!/[?&]pdf=/.test(location.search)&&!matchMedia('(prefers-reduced-motion:reduce)').matches){const io=new IntersectionObserver(l=>l.forEach(x=>x.isIntersecting?x.target.play().catch(()=>{}):x.target.pause()));vs.forEach(x=>io.observe(x));}
+}</script>
+</body>
+</html>
