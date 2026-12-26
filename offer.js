@@ -19,7 +19,8 @@ if(!/[?&]pdf=/.test(location.search)){ // not in the printed guide
  const facts=[['Year End Offer',()=>'Opens 1 January at 12:00 AM',START],['15 tools in one panel',()=>'Click any tool on this page'],['Windows and Mac',()=>'Installer and guide in one Zip']];
  // a card = [line 1, line 2, shown until, line 3]: name / what was bought / how long ago
  let real=[];
- const refresh=()=>rpc('recent_buys').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
+ const phone=matchMedia('(max-width:760px)'); // no card on a phone (user, 2026-12-26)
+ const refresh=()=>phone.matches||rpc('recent_buys').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;
 
   real=[...(d.buys||[]).filter(b=>PLAN[b.plan]).map(b=>[b.at,b.name,PLAN[b.plan]]),...(d.joins||[]).map(j=>[j.at,j.name,'Joined EditX']),
    ...(d.downloads||[]).map(w=>[w.at,'New download','EditX for '+w.os])].sort((a,b)=>new Date(b[0])-new Date(a[0])).map(([at,a,b])=>[a,()=>b,0,()=>ago(at)]);}).catch(()=>{});
